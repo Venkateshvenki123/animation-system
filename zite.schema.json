@@ -186,6 +186,90 @@
               "inverseFieldId": "fmeMEFThEnq"
             }
           }
+        },
+        {
+          "id": "f1ohzymppcL",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "uE2D",
+                  "label": "Published",
+                  "color": "purple"
+                },
+                {
+                  "value": "hP68",
+                  "label": "Draft",
+                  "color": "orange"
+                },
+                {
+                  "value": "mNjJ",
+                  "label": "Closed",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fk8D6xdhZHx",
+          "sdkName": "companyLogo",
+          "definition": {
+            "name": "Company Logo",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvYkLnfKhRa",
+          "sdkName": "employmentType",
+          "definition": {
+            "name": "Employment Type",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4G8biCr8Mz",
+          "sdkName": "skills",
+          "definition": {
+            "name": "Skills",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2gfZ1DJsZA",
+          "sdkName": "responsibilities",
+          "definition": {
+            "name": "Responsibilities",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9RNfea4ELk",
+          "sdkName": "requirements",
+          "definition": {
+            "name": "Requirements",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgZ5P7c8f9H",
+          "sdkName": "deadline",
+          "definition": {
+            "name": "Deadline",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
         }
       ]
     },
@@ -356,6 +440,74 @@
               "allowMultiple": true,
               "inverseFieldId": "fj6uvr4EZEz"
             }
+          }
+        },
+        {
+          "id": "fpDvoJmGn9J",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "2DpW",
+                  "label": "Published",
+                  "color": "purple"
+                },
+                {
+                  "value": "ou54",
+                  "label": "Draft",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fhk8auqXj5m",
+          "sdkName": "slug",
+          "definition": {
+            "name": "Slug",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnETm9PbySQ",
+          "sdkName": "subcategory",
+          "definition": {
+            "name": "Subcategory",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1b4PjnucRL",
+          "sdkName": "summary",
+          "definition": {
+            "name": "Summary",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fadnJFsoqLF",
+          "sdkName": "instructor",
+          "definition": {
+            "name": "Instructor",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4q2vJts1Pz",
+          "sdkName": "price",
+          "definition": {
+            "name": "Price",
+            "type": "single_line_text",
+            "template": {}
           }
         }
       ]
@@ -539,6 +691,75 @@
               "inverseFieldId": "f2id2myRZ18"
             }
           }
+        },
+        {
+          "id": "fcJFsWUrgsv",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "t57J",
+                  "label": "Open",
+                  "color": "purple"
+                },
+                {
+                  "value": "fkUH",
+                  "label": "Closing Soon",
+                  "color": "orange"
+                },
+                {
+                  "value": "cJpu",
+                  "label": "Closed",
+                  "color": "blue"
+                },
+                {
+                  "value": "38jW",
+                  "label": "Draft",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fqqgdZWnEEv",
+          "sdkName": "companyLogo",
+          "definition": {
+            "name": "Company Logo",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbSxK49EkKn",
+          "sdkName": "skills",
+          "definition": {
+            "name": "Skills",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkPqoyY8BY7",
+          "sdkName": "perks",
+          "definition": {
+            "name": "Perks",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6PDcNpLzyX",
+          "sdkName": "eligibility",
+          "definition": {
+            "name": "Eligibility",
+            "type": "long_text",
+            "template": {}
+          }
         }
       ]
     },
@@ -641,6 +862,88 @@
               "dateFormat": "local",
               "timeFormat": "12h",
               "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fnp1VE4jSEE",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "r6Dd",
+                  "label": "Published",
+                  "color": "purple"
+                },
+                {
+                  "value": "cYFr",
+                  "label": "Draft",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "feuoqMwuNHM",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdufWvJZG6K",
+          "sdkName": "thumbnail",
+          "definition": {
+            "name": "Thumbnail",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "frRbRtdhUDe",
+          "sdkName": "takeaways",
+          "definition": {
+            "name": "Takeaways",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbmJeTFM8Ut",
+          "sdkName": "fileSize",
+          "definition": {
+            "name": "File Size",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f37JRPs8p3t",
+          "sdkName": "visibility",
+          "definition": {
+            "name": "Visibility",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "aLnR",
+                  "label": "Public",
+                  "color": "purple"
+                },
+                {
+                  "value": "fKwZ",
+                  "label": "Logged-in Users Only",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
             }
           }
         }
@@ -779,6 +1082,24 @@
               "timeFormat": "12h",
               "displayTimeZone": false
             }
+          }
+        },
+        {
+          "id": "fkxmJJmkM7E",
+          "sdkName": "applicantName",
+          "definition": {
+            "name": "Applicant Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4FZoLchQGi",
+          "sdkName": "applicantEmail",
+          "definition": {
+            "name": "Applicant Email",
+            "type": "email",
+            "template": {}
           }
         }
       ]
@@ -1098,6 +1419,365 @@
           "sdkName": "addedAt",
           "definition": {
             "name": "Added At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t33GTAEmeNr",
+      "sdkName": "customRequests",
+      "name": "Custom Requests",
+      "primaryFieldId": "f5rbMgunP27",
+      "fields": [
+        {
+          "id": "f5rbMgunP27",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjxj5RxDsvY",
+          "sdkName": "requestNumber",
+          "definition": {
+            "name": "Request Number",
+            "type": "autonumber",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9eCxAxGU5V",
+          "sdkName": "requestType",
+          "definition": {
+            "name": "Request Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "cpLt",
+                  "label": "Course",
+                  "color": "purple"
+                },
+                {
+                  "value": "3mpr",
+                  "label": "Internship",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fwUZbCqJ7oq",
+          "sdkName": "requester",
+          "definition": {
+            "name": "Requester",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fhVozH51buC",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5xgZAHSKRN",
+          "sdkName": "email",
+          "definition": {
+            "name": "Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5niL6VSWew",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1VgncKKeDx",
+          "sdkName": "skillLevel",
+          "definition": {
+            "name": "Skill Level",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnoukTpFm4n",
+          "sdkName": "mode",
+          "definition": {
+            "name": "Mode",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwyFJXoVKVb",
+          "sdkName": "durationPreference",
+          "definition": {
+            "name": "Duration Preference",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsFTfhAps9A",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3jwDqWLpAh",
+          "sdkName": "targetDate",
+          "definition": {
+            "name": "Target Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fgoGP3uUczo",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "wDNL",
+                  "label": "Pending",
+                  "color": "purple"
+                },
+                {
+                  "value": "qg2h",
+                  "label": "Clarification Needed",
+                  "color": "orange"
+                },
+                {
+                  "value": "5vj6",
+                  "label": "Approved",
+                  "color": "blue"
+                },
+                {
+                  "value": "63iN",
+                  "label": "Denied",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "ft8cvVpYGf8",
+          "sdkName": "userReplied",
+          "definition": {
+            "name": "User Replied",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8C5BQiWtUu",
+          "sdkName": "submittedAt",
+          "definition": {
+            "name": "Submitted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "ffepzPydGGu",
+          "sdkName": "updatedAt",
+          "definition": {
+            "name": "Updated At",
+            "type": "updated_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f6ZP1mDQiXe",
+          "sdkName": "requestMessages",
+          "definition": {
+            "name": "Request Messages",
+            "type": "linked_record",
+            "template": {
+              "tableId": "ttP1Z92H3gx",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fkf4LLow93a"
+            }
+          }
+        },
+        {
+          "id": "f81ZVcWKEKT",
+          "sdkName": "trackingCode",
+          "definition": {
+            "name": "Tracking Code",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "ttP1Z92H3gx",
+      "sdkName": "requestMessages",
+      "name": "Request Messages",
+      "primaryFieldId": "f5o5EnSao5g",
+      "fields": [
+        {
+          "id": "f5o5EnSao5g",
+          "sdkName": "body",
+          "definition": {
+            "name": "Body",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkf4LLow93a",
+          "sdkName": "request",
+          "definition": {
+            "name": "Request",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t33GTAEmeNr",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f6ZP1mDQiXe"
+            }
+          }
+        },
+        {
+          "id": "f4DB3dfKyXA",
+          "sdkName": "authorRole",
+          "definition": {
+            "name": "Author Role",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "jWfg",
+                  "label": "User",
+                  "color": "purple"
+                },
+                {
+                  "value": "kgLn",
+                  "label": "Admin",
+                  "color": "orange"
+                },
+                {
+                  "value": "9Jr3",
+                  "label": "System",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "ffgG3WCCWiG",
+          "sdkName": "authorName",
+          "definition": {
+            "name": "Author Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnYCGMGmoQH",
+          "sdkName": "event",
+          "definition": {
+            "name": "Event",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "d6Wj",
+                  "label": "Submitted",
+                  "color": "purple"
+                },
+                {
+                  "value": "943u",
+                  "label": "Comment",
+                  "color": "orange"
+                },
+                {
+                  "value": "wM4f",
+                  "label": "Clarification",
+                  "color": "blue"
+                },
+                {
+                  "value": "9FzY",
+                  "label": "Approved",
+                  "color": "gray"
+                },
+                {
+                  "value": "2vBP",
+                  "label": "Denied",
+                  "color": "red"
+                },
+                {
+                  "value": "kBz4",
+                  "label": "Reply",
+                  "color": "yellow"
+                },
+                {
+                  "value": "vja3",
+                  "label": "Edited",
+                  "color": "green"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fu8uBfJGa6d",
+          "sdkName": "postedAt",
+          "definition": {
+            "name": "Posted At",
             "type": "created_at",
             "template": {
               "timezone": "",

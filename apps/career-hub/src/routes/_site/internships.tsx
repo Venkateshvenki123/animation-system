@@ -1,5 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LayoutGrid, Rocket, Rows3 } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -12,7 +12,7 @@ import { CompanyLogo, DeadlineBadge, InternshipCard, ModeBadge } from '../../com
 import { Page, Shimmer } from '../../components/motion';
 import { EmptyState, FilterChips, PageHero, SearchBox } from '../../components/PageBits';
 import { CATEGORIES } from '../../lib/categories';
-import { appliedQuery, internshipsQuery } from '../../lib/queries';
+import { internshipsQuery } from '../../lib/queries';
 import type { Internship } from '../../lib/types';
 
 export const Route = createFileRoute('/_site/internships')({
@@ -27,7 +27,7 @@ const stipendValue = (s: string) => Number(s.replace(/[^\d]/g, '')) || 0;
 
 function InternshipsPage() {
   const { data } = useSuspenseQuery(internshipsQuery);
-  const { data: applied = [] } = useQuery(appliedQuery);
+  const applied: string[] = [];
   const search = Route.useSearch();
   const [q, setQ] = useState(search.q ?? '');
   const [mode, setMode] = useState('');
@@ -45,6 +45,10 @@ function InternshipsPage() {
         <SearchBox value={q} onChange={setQ} placeholder="Search internships" />
       </PageHero>
       <div className="container mx-auto px-4">
+        <Link to="/request" search={{ type: 'Internship' }} className="group mb-8 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-primary/30 bg-primary/[0.04] p-4 transition-colors hover:bg-primary/[0.08]">
+          <span className="text-sm"><span className="font-semibold text-foreground">Can't find the internship you need?</span> <span className="text-muted-foreground">Request it — no account required.</span></span>
+          <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:translate-x-1">Request internship</span>
+        </Link>
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <FilterChips options={['Remote', 'Hybrid', 'On-site']} value={mode} onChange={setMode} layoutId="intern-mode" />
           <div className="flex flex-wrap gap-2">

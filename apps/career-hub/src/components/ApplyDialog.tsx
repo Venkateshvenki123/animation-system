@@ -1,22 +1,23 @@
-import { useRouteContext } from '@tanstack/react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { loginWithRedirect } from 'zitejs/auth';
 import { Button } from '@project/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
 import { Textarea } from '@project/components/ui/textarea';
 import { applyToOpening } from '../lib/user.functions';
+import { inputCls } from './admin/kit';
 
 export function ApplyDialog({ target, onClose }: { target: { kind: 'Job' | 'Internship'; id: string; title: string; company: string } | null; onClose: () => void }) {
-  const { user } = useRouteContext({ from: '__root__' });
   const qc = useQueryClient();
   const [note, setNote] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const valid = name.trim().length > 1 && /^\S+@\S+\.\S+$/.test(email);
   const [done, setDone] = useState(false);
   const apply = useMutation({
-    mutationFn: () => applyToOpening({ data: { kind: target!.kind, id: target!.id, note: note || undefined } }),
+    mutationFn: () => applyToOpening({ data: { kind: target!.kind, id: target!.id, name, email, note: note || undefined } }),
     onSuccess: async () => {
       setDone(true);
       toast.success('Application submitted!');
@@ -35,7 +36,7 @@ export function ApplyDialog({ target, onClose }: { target: { kind: 'Job' | 'Inte
                 <CheckCircle2 className="h-9 w-9" />
               </motion.div>
               <h3 className="mt-4 text-lg font-bold">You're in the running!</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Track this application from your dashboard.</p>
+              <p className="mt-1 text-sm text-muted-foreground">The hiring team will reach out to you by email.</p>
               <Button className="mt-6 rounded-full" onClick={close}>Done</Button>
             </motion.div>
           ) : (
@@ -44,19 +45,14 @@ export function ApplyDialog({ target, onClose }: { target: { kind: 'Job' | 'Inte
                 <DialogTitle>Apply — {target?.title}</DialogTitle>
                 <DialogDescription>{target?.company}</DialogDescription>
               </DialogHeader>
-              {user ? (
-                <div className="mt-4 space-y-4">
-                  <Textarea placeholder="A short note to the employer (optional)" value={note} onChange={e => setNote(e.target.value)} rows={4} />
-                  <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" disabled={apply.isPending} onClick={() => apply.mutate()}>
-                    {apply.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Submit application
-                  </Button>
-                </div>
-              ) : (
-                <div className="mt-4 rounded-xl bg-secondary p-4 text-sm">
-                  <p>Sign in to apply and track your applications.</p>
-                  <Button className="mt-3 w-full rounded-full" onClick={() => loginWithRedirect()}>Sign in to apply</Button>
-                </div>
-              )}
+              <div className="mt-4 space-y-3">
+                <input className={inputCls} placeholder="Full name" value={name} onChange={e => setName(e.target.value)} />
+                <input className={inputCls} type="email" placeholder="Email address" value={email} onChange={e => setEmail(e.target.value)} />
+                <Textarea placeholder="A short note to the employer (optional)" value={note} onChange={e => setNote(e.target.value)} rows={4} />
+                <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" disabled={!valid || apply.isPending} onClick={() => apply.mutate()}>
+                  {apply.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Submit application
+                </Button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

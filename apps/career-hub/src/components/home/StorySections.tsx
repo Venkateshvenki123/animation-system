@@ -11,7 +11,7 @@ const STEPS = [
   ['Explore opportunities', 'Browse jobs, courses and internships across eight industries — or hit ⌘K and jump anywhere.'],
   ['Choose your course or internship', 'Compare durations, stipends, levels and deadlines side by side.'],
   ['Build your skills', 'Learn with free courses and downloadable resources, tracking progress as you go.'],
-  ['Apply and grow your career', 'Apply in one click and follow every status from your dashboard.'],
+  ['Apply and grow your career', 'Apply in a minute — no account needed — or request what you cannot find.'],
 ];
 
 export function HowItWorks() {

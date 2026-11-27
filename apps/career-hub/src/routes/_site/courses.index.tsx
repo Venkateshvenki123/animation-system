@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
@@ -33,6 +33,10 @@ function CoursesPage() {
         <SearchBox value={q} onChange={setQ} placeholder="Search courses" />
       </PageHero>
       <div className="container mx-auto px-4">
+        <Link to="/request" search={{ type: 'Course' }} className="group mb-8 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-primary/30 bg-primary/[0.04] p-4 transition-colors hover:bg-primary/[0.08]">
+          <span className="text-sm"><span className="font-semibold text-foreground">Can't find the course you need?</span> <span className="text-muted-foreground">Request it — no account required.</span></span>
+          <span className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground transition-transform group-hover:translate-x-1">Request course</span>
+        </Link>
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <FilterChips options={CATEGORIES.map(c => c.name)} value={cat} onChange={setCat} layoutId="course-cat" />
           <Select value={level} onValueChange={setLevel}>

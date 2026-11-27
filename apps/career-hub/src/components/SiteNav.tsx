@@ -1,8 +1,7 @@
-import { Link, useRouteContext, useRouterState } from '@tanstack/react-router';
+import { Link, useRouterState } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Command as CmdIcon, Menu, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { loginWithRedirect } from 'zitejs/auth';
 import { cn } from '@project/components/lib/utils';
 import { openCommandPalette } from './CommandPalette';
 import { Magnetic } from './motion';
@@ -33,7 +32,6 @@ const isActive = (path: string, to: string) => (to === '/' ? path === '/' : path
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
-  const { user } = useRouteContext({ from: '__root__' });
   const path = useRouterState({ select: s => s.location.pathname });
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
   return (
@@ -54,25 +52,18 @@ export function SiteNav() {
             <button onClick={openCommandPalette} className="hidden items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground md:flex">
               <Search className="h-3.5 w-3.5" />Search<kbd className="flex items-center gap-0.5 rounded bg-white/5 px-1.5 font-mono text-[10px]"><CmdIcon className="h-2.5 w-2.5" />K</kbd>
             </button>
-            {user ? (
-              <Link to="/dashboard" className="btn-press hidden rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:block">Dashboard</Link>
-            ) : (
-              <>
-                <button onClick={() => loginWithRedirect()} className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground hover:text-foreground sm:block">Login</button>
-                <Magnetic className="hidden sm:block"><button onClick={() => loginWithRedirect({ redirectUrl: '/dashboard' })} className="btn-press rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get Started</button></Magnetic>
-              </>
-            )}
+            <Magnetic className="hidden sm:block"><Link to="/request" className="btn-press block rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Request Course / Internship</Link></Magnetic>
             <button onClick={openCommandPalette} className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground md:hidden" aria-label="Search"><Search className="h-4 w-4" /></button>
             <button onClick={() => setOpen(true)} className="grid h-9 w-9 place-items-center rounded-full bg-white/5 lg:hidden" aria-label="Open menu"><Menu className="h-4 w-4" /></button>
           </div>
         </motion.nav>
       </header>
-      <AnimatePresence>{open && <MobileMenu path={path} user={!!user} onClose={() => setOpen(false)} />}</AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu path={path} onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );
 }
 
-function MobileMenu({ path, user, onClose }: { path: string; user: boolean; onClose: () => void }) {
+function MobileMenu({ path, onClose }: { path: string; onClose: () => void }) {
   return (
     <motion.div className="fixed inset-0 z-50 flex flex-col bg-background px-6 pb-8 pt-6 lg:hidden" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
       drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.4, bottom: 0 }} onDragEnd={(_, i) => i.offset.y < -80 && onClose()}>
@@ -89,10 +80,8 @@ function MobileMenu({ path, user, onClose }: { path: string; user: boolean; onCl
         ))}
       </nav>
       <div className="mt-auto grid gap-2">
-        {user ? <Link to="/dashboard" onClick={onClose} className="rounded-full bg-primary py-3 text-center font-semibold text-primary-foreground">Dashboard</Link> : <>
-          <button onClick={() => loginWithRedirect({ redirectUrl: '/dashboard' })} className="rounded-full bg-primary py-3 font-semibold text-primary-foreground">Get Started</button>
-          <button onClick={() => loginWithRedirect()} className="rounded-full border border-border py-3">Login</button>
-        </>}
+        <Link to="/request" onClick={onClose} className="rounded-full bg-primary py-3 text-center font-semibold text-primary-foreground">Request Course / Internship</Link>
+        <Link to="/track-request" onClick={onClose} className="rounded-full border border-border py-3 text-center">Track a request</Link>
       </div>
     </motion.div>
   );

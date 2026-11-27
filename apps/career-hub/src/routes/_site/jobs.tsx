@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Briefcase, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -12,7 +12,7 @@ import { CompanyLogo, ModeBadge, Tag } from '../../components/cards';
 import { Page, Shimmer } from '../../components/motion';
 import { EmptyState, PageHero, SearchBox } from '../../components/PageBits';
 import { CATEGORIES } from '../../lib/categories';
-import { appliedQuery, jobsQuery } from '../../lib/queries';
+import { jobsQuery } from '../../lib/queries';
 import type { Job } from '../../lib/types';
 
 const STEP = 10;
@@ -34,7 +34,7 @@ function useIsDesktop() {
 
 function JobsPage() {
   const { data: jobs } = useSuspenseQuery(jobsQuery);
-  const { data: applied = [] } = useQuery(appliedQuery);
+  const applied: string[] = [];
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const desktop = useIsDesktop();

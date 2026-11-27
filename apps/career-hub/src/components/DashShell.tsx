@@ -8,8 +8,8 @@ import { Logo } from './SiteNav';
 
 export type DashNavItem = { key: string; label: string; icon: LucideIcon; badge?: number };
 
-export function DashShell({ items, active, onSelect, title, user, children, footer }: {
-  items: DashNavItem[]; active: string; onSelect: (k: string) => void; title: string; user: { name: string; email: string }; children: ReactNode; footer?: ReactNode;
+export function DashShell({ items, active, onSelect, title, user, children, footer, actions }: {
+  items: DashNavItem[]; active: string; onSelect: (k: string) => void; title: string; user: { name: string; email: string }; children: ReactNode; footer?: ReactNode; actions?: ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   return (
@@ -31,9 +31,10 @@ export function DashShell({ items, active, onSelect, title, user, children, foot
       </motion.aside>
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-card px-4 backdrop-blur-xl md:px-8">
-          <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
-          <div className="flex items-center gap-3">
-            <Link to="/" className="hidden text-sm text-muted-foreground hover:text-primary sm:block">Back to site</Link>
+          <h1 className="truncate text-lg font-semibold tracking-tight">{title}</h1>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {actions}
+            {!actions && <Link to="/" className="hidden text-sm text-muted-foreground hover:text-primary sm:block">Back to site</Link>}
             <div className="grid h-9 w-9 place-items-center rounded-full bg-primary font-mono text-sm font-bold text-primary-foreground" title={user.email}>{(user.name || user.email)[0]?.toUpperCase()}</div>
           </div>
         </header>
@@ -74,7 +75,7 @@ export function StatCard({ label, value, icon: Icon, tone, children }: { label: 
 }
 
 const LIME = 'border-primary/30 bg-primary/10 text-primary', CYAN = 'border-sky-400/30 bg-sky-400/10 text-sky-300', AMBER = 'border-amber-400/30 bg-amber-400/10 text-amber-300', RED = 'border-red-400/30 bg-red-400/10 text-red-300';
-const statusTone: Record<string, string> = { Applied: CYAN, 'Under Review': AMBER, Shortlisted: LIME, Rejected: RED, Pending: AMBER, Approved: LIME };
+const statusTone: Record<string, string> = { Applied: CYAN, 'Under Review': AMBER, Shortlisted: LIME, Rejected: RED, Pending: AMBER, Approved: LIME, 'Clarification Needed': CYAN, Denied: RED, Published: LIME, Draft: 'border-zinc-500/40 bg-zinc-500/10 text-zinc-300', Closed: RED, Open: LIME, 'Closing Soon': AMBER, Course: 'border-violet-400/30 bg-violet-400/10 text-violet-300', Internship: CYAN, 'User Replied': 'border-primary/50 bg-primary/20 text-primary' };
 
 export function StatusBadge({ status }: { status: string }) {
   return (

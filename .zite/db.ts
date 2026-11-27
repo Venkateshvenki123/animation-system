@@ -67,6 +67,7 @@
 //   "ApplicationsJobs" — columns: "applicationsId", "jobsId" (joins "Applications" and "Jobs")
 //   "ApplicationsInternships" — columns: "applicationsId", "internshipsId" (joins "Applications" and "Internships")
 //   "CourseRequestsCourses" — columns: "courseRequestsId", "coursesId" (joins "Course Requests" and "Courses")
+//   "CustomRequestsRequestMessages" — columns: "customRequestsId", "requestMessagesId" (joins "Custom Requests" and "Request Messages")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -109,6 +110,14 @@ export type JobsRecordType = {
   postedAt?: string;
   /** Links to applications ("Applications"). "Applications" */
   applications?: string | string[];
+  status?: "Published" | "Draft" | "Closed" | string;
+  companyLogo?: string;
+  employmentType?: string;
+  skills?: string;
+  responsibilities?: string;
+  requirements?: string;
+  /** "Deadline". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  deadline?: string;
 };
 
 /** What you may write when creating or updating a record in the "Jobs" table. */
@@ -124,6 +133,13 @@ export type JobsRecordInput = {
   applyUrl: string | null;
   featured: string | boolean | null;
   applications: string | string[] | null;
+  status: "Published" | "Draft" | "Closed" | string | null;
+  companyLogo: string | null;
+  employmentType: string | null;
+  skills: string | null;
+  responsibilities: string | null;
+  requirements: string | null;
+  deadline: string | Date | null;
 };
 
 /** A record in the "Courses" table, as it is read back. */
@@ -142,6 +158,12 @@ export type CoursesRecordType = {
   createdAt?: string;
   /** Links to courseRequests ("Course Requests"). "Course Requests" */
   courseRequests?: string | string[];
+  status?: "Published" | "Draft" | string;
+  slug?: string;
+  subcategory?: string;
+  summary?: string;
+  instructor?: string;
+  price?: string;
 };
 
 /** What you may write when creating or updating a record in the "Courses" table. */
@@ -155,6 +177,12 @@ export type CoursesRecordInput = {
   curriculum: string | null;
   free: string | boolean | null;
   courseRequests: string | string[] | null;
+  status: "Published" | "Draft" | string | null;
+  slug: string | null;
+  subcategory: string | null;
+  summary: string | null;
+  instructor: string | null;
+  price: string | null;
 };
 
 /** A record in the "Internships" table, as it is read back. */
@@ -175,6 +203,11 @@ export type InternshipsRecordType = {
   createdAt?: string;
   /** Links to applications ("Applications"). "Applications" */
   applications?: string | string[];
+  status?: "Open" | "Closing Soon" | "Closed" | "Draft" | string;
+  companyLogo?: string;
+  skills?: string;
+  perks?: string;
+  eligibility?: string;
 };
 
 /** What you may write when creating or updating a record in the "Internships" table. */
@@ -189,6 +222,11 @@ export type InternshipsRecordInput = {
   deadline: string | Date | null;
   description: string | null;
   applications: string | string[] | null;
+  status: "Open" | "Closing Soon" | "Closed" | "Draft" | string | null;
+  companyLogo: string | null;
+  skills: string | null;
+  perks: string | null;
+  eligibility: string | null;
 };
 
 /** A record in the "Resources" table, as it is read back. */
@@ -203,6 +241,12 @@ export type ResourcesRecordType = {
   downloads?: number;
   /** Read-only. "Created At". Auto-set when record was created (ISO 8601) */
   createdAt?: string;
+  status?: "Published" | "Draft" | string;
+  category?: string;
+  thumbnail?: string;
+  takeaways?: string;
+  fileSize?: string;
+  visibility?: "Public" | "Logged-in Users Only" | string;
 };
 
 /** What you may write when creating or updating a record in the "Resources" table. */
@@ -212,6 +256,12 @@ export type ResourcesRecordInput = {
   description: string | null;
   fileUrl: string | null;
   downloads: string | number | null;
+  status: "Published" | "Draft" | string | null;
+  category: string | null;
+  thumbnail: string | null;
+  takeaways: string | null;
+  fileSize: string | null;
+  visibility: "Public" | "Logged-in Users Only" | string | null;
 };
 
 /** A record in the "Applications" table, as it is read back. */
@@ -229,6 +279,8 @@ export type ApplicationsRecordType = {
   note?: string;
   /** Read-only. "Applied At". Auto-set when record was created (ISO 8601) */
   appliedAt?: string;
+  applicantName?: string;
+  applicantEmail?: string;
 };
 
 /** What you may write when creating or updating a record in the "Applications" table. */
@@ -240,6 +292,8 @@ export type ApplicationsRecordInput = {
   internship: string | string[] | null;
   status: "Applied" | "Under Review" | "Shortlisted" | "Rejected" | string | null;
   note: string | null;
+  applicantName: string | null;
+  applicantEmail: string | null;
 };
 
 /** A record in the "Course Requests" table, as it is read back. */
@@ -340,6 +394,77 @@ export type AdminsRecordInput = {
   email: string | null;
 };
 
+/** A record in the "Custom Requests" table, as it is read back. */
+export type CustomRequestsRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  /** Read-only. "Request Number" */
+  requestNumber?: number;
+  requestType?: "Course" | "Internship" | string;
+  requester?: string | string[];
+  fullName?: string;
+  email?: string;
+  category?: string;
+  skillLevel?: string;
+  mode?: string;
+  durationPreference?: string;
+  description?: string;
+  /** "Target Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  targetDate?: string;
+  status?: "Pending" | "Clarification Needed" | "Approved" | "Denied" | string;
+  userReplied?: boolean;
+  /** Read-only. "Submitted At". Auto-set when record was created (ISO 8601) */
+  submittedAt?: string;
+  /** Read-only. "Updated At". Auto-set when record was last modified (ISO 8601) */
+  updatedAt?: string;
+  /** Links to requestMessages ("Request Messages"). "Request Messages" */
+  requestMessages?: string | string[];
+  trackingCode?: string;
+};
+
+/** What you may write when creating or updating a record in the "Custom Requests" table. */
+export type CustomRequestsRecordInput = {
+  title: string | null;
+  requestType: "Course" | "Internship" | string | null;
+  requester: string | string[] | null;
+  fullName: string | null;
+  email: string | null;
+  category: string | null;
+  skillLevel: string | null;
+  mode: string | null;
+  durationPreference: string | null;
+  description: string | null;
+  targetDate: string | Date | null;
+  status: "Pending" | "Clarification Needed" | "Approved" | "Denied" | string | null;
+  userReplied: string | boolean | null;
+  requestMessages: string | string[] | null;
+  trackingCode: string | null;
+};
+
+/** A record in the "Request Messages" table, as it is read back. */
+export type RequestMessagesRecordType = {
+  id: string;
+  /** Primary field. "Body" */
+  body?: string;
+  /** Links to customRequests ("Custom Requests"). "Request" */
+  request?: string | string[];
+  authorRole?: "User" | "Admin" | "System" | string;
+  authorName?: string;
+  event?: "Submitted" | "Comment" | "Clarification" | "Approved" | "Denied" | "Reply" | "Edited" | string;
+  /** Read-only. "Posted At". Auto-set when record was created (ISO 8601) */
+  postedAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Request Messages" table. */
+export type RequestMessagesRecordInput = {
+  body: string | null;
+  request: string | string[] | null;
+  authorRole: "User" | "Admin" | "System" | string | null;
+  authorName: string | null;
+  event: "Submitted" | "Comment" | "Clarification" | "Approved" | "Denied" | "Reply" | "Edited" | string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -360,6 +485,8 @@ export const zite = {
   newsletterSubscribers: createTableClient<NewsletterSubscribersRecordType, NewsletterSubscribersRecordInput>('NewsletterSubscribers'), // "Newsletter Subscribers"
   contactMessages: createTableClient<ContactMessagesRecordType, ContactMessagesRecordInput>('ContactMessages'), // "Contact Messages"
   admins: createTableClient<AdminsRecordType, AdminsRecordInput>('Admins'), // "Admins"
+  customRequests: createTableClient<CustomRequestsRecordType, CustomRequestsRecordInput>('CustomRequests'), // "Custom Requests"
+  requestMessages: createTableClient<RequestMessagesRecordType, RequestMessagesRecordInput>('RequestMessages'), // "Request Messages"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

@@ -1,17 +1,12 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Clock, Hourglass, Loader2, Signal, XCircle } from 'lucide-react';
-import { useState } from 'react';
-import { toast } from 'sonner';
-import { loginWithRedirect } from 'zitejs/auth';
+import { ArrowLeft, Clock, Signal } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@project/components/ui/accordion';
 import { Button } from '@project/components/ui/button';
-import { Textarea } from '@project/components/ui/textarea';
 import { CourseThumb } from '../../components/cards';
 import { Page, Reveal, Shimmer } from '../../components/motion';
-import { courseQuery, courseStatusQuery } from '../../lib/queries';
-import { requestCourse } from '../../lib/user.functions';
+import { courseQuery } from '../../lib/queries';
 
 export const Route = createFileRoute('/_site/courses/$id')({
   loader: async ({ context, params }) => {
@@ -48,50 +43,29 @@ function CourseDetail() {
               {course.curriculum.map((m, i) => (
                 <AccordionItem key={i} value={String(i)} className="px-5 last:border-b-0">
                   <AccordionTrigger className="hover:no-underline"><span className="flex items-center gap-3"><span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, '0')}</span>{m.replace(/^Module \d+:\s*/, '')}</span><span className="ml-auto mr-3 font-mono text-[11px] text-muted-foreground">~{Math.max(1, Math.round(weeks / course.curriculum.length * 10) / 10)} wk</span></AccordionTrigger>
-                  <AccordionContent className="pl-10 text-muted-foreground">Lessons, exercises and a short quiz covering {m.replace(/^Module \d+:\s*/, '').toLowerCase()}.</AccordionContent>
+                  <AccordionContent className="pl-10 text-muted-foreground">{course.modules[i]?.lessons.length ? <ul className="space-y-1.5">{course.modules[i].lessons.map((l, j) => <li key={j} className="flex gap-2"><span className="font-mono text-[11px] text-primary">{i + 1}.{j + 1}</span>{l.url ? <a href={l.url} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">{l.title}</a> : l.title}</li>)}</ul> : <>Lessons, exercises and a short quiz covering {m.replace(/^Module \d+:\s*/, '').toLowerCase()}.</>}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
           </Reveal>
         </div>
         <motion.aside initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.6 }}>
-          <EnrollCard courseId={course.id} />
+          <EnrollCard course={course} />
         </motion.aside>
       </div>
     </Page>
   );
 }
 
-function EnrollCard({ courseId }: { courseId: string }) {
-  const { user } = Route.useRouteContext();
-  const qc = useQueryClient();
-  const { data: status, isLoading } = useQuery({ ...courseStatusQuery(courseId), enabled: !!user });
-  const [msg, setMsg] = useState('');
-  const req = useMutation({
-    mutationFn: () => requestCourse({ data: { courseId, message: msg || undefined } }),
-    onSuccess: () => { toast.success('Request sent for approval'); return qc.invalidateQueries({ queryKey: ['courseRequests'] }); },
-    onError: e => toast.error(e.message),
-  });
-  const s = status?.status;
+function EnrollCard({ course }: { course: { title: string; category: string; free: boolean; price: string; instructor: string } }) {
   return (
     <div className="sticky top-24 rounded-2xl border border-border bg-card p-6">
-      <p className="font-mono text-3xl font-semibold text-primary">FREE</p>
-      <p className="text-sm text-muted-foreground">Enrollment is reviewed by our team.</p>
-      <div className="mt-6">
-        {!user ? <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" onClick={() => loginWithRedirect()}>Sign in to enroll</Button>
-          : isLoading ? <Shimmer className="h-10" />
-          : s === 'Approved' ? <StatusLine icon={<CheckCircle2 className="h-5 w-5" />} tone="bg-primary/10 text-primary" text="You're enrolled — track progress in your dashboard." />
-          : s === 'Pending' ? <StatusLine icon={<Hourglass className="h-5 w-5" />} tone="bg-sky-400/10 text-sky-400" text="Your request is awaiting approval." />
-          : <div className="space-y-3">
-              {s === 'Rejected' && <StatusLine icon={<XCircle className="h-5 w-5" />} tone="bg-sky-400/10 text-sky-400" text={`Previous request declined: ${status?.reason}`} />}
-              <Textarea rows={3} placeholder="Why do you want to take this course? (optional)" value={msg} onChange={e => setMsg(e.target.value)} />
-              <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" disabled={req.isPending} onClick={() => req.mutate()}>{req.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Request enrollment</Button>
-            </div>}
-      </div>
+      <p className="font-mono text-3xl font-semibold text-primary">{course.free ? 'FREE' : course.price || 'PAID'}</p>
+      <p className="text-sm text-muted-foreground">{course.instructor ? `Taught by ${course.instructor}. ` : ''}Request a seat — no account needed.</p>
+      <Button asChild className="btn-press mt-6 w-full rounded-full bg-primary text-primary-foreground">
+        <Link to="/request" search={{ type: 'Course', title: course.title, category: course.category }}>Request enrollment</Link>
+      </Button>
+      <Link to="/track-request" className="mt-3 block text-center text-xs text-muted-foreground hover:text-primary">Already requested? Track it</Link>
     </div>
   );
 }
-
-const StatusLine = ({ icon, tone, text }: { icon: React.ReactNode; tone: string; text: string }) => (
-  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex items-start gap-2 rounded-xl p-3 text-sm font-medium ${tone}`}>{icon}<span>{text}</span></motion.div>
-);

@@ -9,38 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as SiteRouteImport } from './routes/_site'
-import { Route as AppAdminRouteImport } from './routes/_app/admin'
-import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteAboutRouteImport } from './routes/_site/about'
 import { Route as SiteContactRouteImport } from './routes/_site/contact'
 import { Route as SiteInternshipsRouteImport } from './routes/_site/internships'
 import { Route as SiteJobsRouteImport } from './routes/_site/jobs'
 import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
+import { Route as SiteRequestRouteImport } from './routes/_site/request'
 import { Route as SiteResourcesRouteImport } from './routes/_site/resources'
 import { Route as SiteTermsRouteImport } from './routes/_site/terms'
+import { Route as SiteTrackRequestRouteImport } from './routes/_site/track-request'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminCoursesRouteImport } from './routes/admin/courses'
+import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
+import { Route as AdminInternshipsRouteImport } from './routes/admin/internships'
+import { Route as AdminJobsRouteImport } from './routes/admin/jobs'
+import { Route as AdminPeopleRouteImport } from './routes/admin/people'
+import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
+import { Route as AdminResourcesRouteImport } from './routes/admin/resources'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as SiteCoursesIndexRouteImport } from './routes/_site/courses.index'
 import { Route as SiteCoursesIdRouteImport } from './routes/_site/courses.$id'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAdminRoute = AppAdminRouteImport.update({
+const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
@@ -72,6 +73,11 @@ const SitePrivacyRoute = SitePrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteRequestRoute = SiteRequestRouteImport.update({
+  id: '/request',
+  path: '/request',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteResourcesRoute = SiteResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -81,6 +87,61 @@ const SiteTermsRoute = SiteTermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => SiteRoute,
+} as any)
+const SiteTrackRequestRoute = SiteTrackRequestRouteImport.update({
+  id: '/track-request',
+  path: '/track-request',
+  getParentRoute: () => SiteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCoursesRoute = AdminCoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInternshipsRoute = AdminInternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminJobsRoute = AdminJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPeopleRoute = AdminPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminResourcesRoute = AdminResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SiteCoursesIndexRoute = SiteCoursesIndexRouteImport.update({
   id: '/courses/',
@@ -95,46 +156,77 @@ const SiteCoursesIdRoute = SiteCoursesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
-  '/admin': typeof AppAdminRoute
-  '/dashboard': typeof AppDashboardRoute
+  '/admin': typeof AdminRouteWithChildren
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
   '/internships': typeof SiteInternshipsRoute
   '/jobs': typeof SiteJobsRoute
   '/privacy': typeof SitePrivacyRoute
+  '/request': typeof SiteRequestRoute
   '/resources': typeof SiteResourcesRoute
   '/terms': typeof SiteTermsRoute
+  '/track-request': typeof SiteTrackRequestRoute
+  '/admin/courses': typeof AdminCoursesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/internships': typeof AdminInternshipsRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/people': typeof AdminPeopleRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/': typeof AdminIndexRoute
   '/courses/$id': typeof SiteCoursesIdRoute
   '/courses/': typeof SiteCoursesIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof SiteIndexRoute
-  '/admin': typeof AppAdminRoute
-  '/dashboard': typeof AppDashboardRoute
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
   '/internships': typeof SiteInternshipsRoute
   '/jobs': typeof SiteJobsRoute
   '/privacy': typeof SitePrivacyRoute
+  '/request': typeof SiteRequestRoute
   '/resources': typeof SiteResourcesRoute
   '/terms': typeof SiteTermsRoute
+  '/track-request': typeof SiteTrackRequestRoute
+  '/admin/courses': typeof AdminCoursesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/internships': typeof AdminInternshipsRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/people': typeof AdminPeopleRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/': typeof SiteIndexRoute
+  '/admin': typeof AdminIndexRoute
   '/courses/$id': typeof SiteCoursesIdRoute
   '/courses': typeof SiteCoursesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
   '/_site': typeof SiteRouteWithChildren
-  '/_app/admin': typeof AppAdminRoute
-  '/_app/dashboard': typeof AppDashboardRoute
+  '/admin': typeof AdminRouteWithChildren
   '/_site/about': typeof SiteAboutRoute
   '/_site/contact': typeof SiteContactRoute
   '/_site/internships': typeof SiteInternshipsRoute
   '/_site/jobs': typeof SiteJobsRoute
   '/_site/privacy': typeof SitePrivacyRoute
+  '/_site/request': typeof SiteRequestRoute
   '/_site/resources': typeof SiteResourcesRoute
   '/_site/terms': typeof SiteTermsRoute
+  '/_site/track-request': typeof SiteTrackRequestRoute
+  '/admin/courses': typeof AdminCoursesRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/internships': typeof AdminInternshipsRoute
+  '/admin/jobs': typeof AdminJobsRoute
+  '/admin/people': typeof AdminPeopleRoute
+  '/admin/requests': typeof AdminRequestsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin_/login': typeof AdminLoginRoute
   '/_site/': typeof SiteIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/_site/courses/$id': typeof SiteCoursesIdRoute
   '/_site/courses/': typeof SiteCoursesIndexRoute
 }
@@ -143,62 +235,87 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
-    | '/dashboard'
     | '/about'
     | '/contact'
     | '/internships'
     | '/jobs'
     | '/privacy'
+    | '/request'
     | '/resources'
     | '/terms'
+    | '/track-request'
+    | '/admin/courses'
+    | '/admin/dashboard'
+    | '/admin/internships'
+    | '/admin/jobs'
+    | '/admin/people'
+    | '/admin/requests'
+    | '/admin/resources'
+    | '/admin/settings'
+    | '/admin/login'
+    | '/admin/'
     | '/courses/$id'
     | '/courses/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/admin'
-    | '/dashboard'
     | '/about'
     | '/contact'
     | '/internships'
     | '/jobs'
     | '/privacy'
+    | '/request'
     | '/resources'
     | '/terms'
+    | '/track-request'
+    | '/admin/courses'
+    | '/admin/dashboard'
+    | '/admin/internships'
+    | '/admin/jobs'
+    | '/admin/people'
+    | '/admin/requests'
+    | '/admin/resources'
+    | '/admin/settings'
+    | '/admin/login'
+    | '/'
+    | '/admin'
     | '/courses/$id'
     | '/courses'
   id:
     | '__root__'
-    | '/_app'
     | '/_site'
-    | '/_app/admin'
-    | '/_app/dashboard'
+    | '/admin'
     | '/_site/about'
     | '/_site/contact'
     | '/_site/internships'
     | '/_site/jobs'
     | '/_site/privacy'
+    | '/_site/request'
     | '/_site/resources'
     | '/_site/terms'
+    | '/_site/track-request'
+    | '/admin/courses'
+    | '/admin/dashboard'
+    | '/admin/internships'
+    | '/admin/jobs'
+    | '/admin/people'
+    | '/admin/requests'
+    | '/admin/resources'
+    | '/admin/settings'
+    | '/admin_/login'
     | '/_site/'
+    | '/admin/'
     | '/_site/courses/$id'
     | '/_site/courses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
   SiteRoute: typeof SiteRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_site': {
       id: '/_site'
       path: ''
@@ -206,19 +323,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/admin': {
-      id: '/_app/admin'
+    '/admin': {
+      id: '/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AppAdminRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_site/': {
       id: '/_site/'
@@ -262,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePrivacyRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/request': {
+      id: '/_site/request'
+      path: '/request'
+      fullPath: '/request'
+      preLoaderRoute: typeof SiteRequestRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/resources': {
       id: '/_site/resources'
       path: '/resources'
@@ -275,6 +392,83 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof SiteTermsRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/_site/track-request': {
+      id: '/_site/track-request'
+      path: '/track-request'
+      fullPath: '/track-request'
+      preLoaderRoute: typeof SiteTrackRequestRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/courses': {
+      id: '/admin/courses'
+      path: '/courses'
+      fullPath: '/admin/courses'
+      preLoaderRoute: typeof AdminCoursesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/internships': {
+      id: '/admin/internships'
+      path: '/internships'
+      fullPath: '/admin/internships'
+      preLoaderRoute: typeof AdminInternshipsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/jobs': {
+      id: '/admin/jobs'
+      path: '/jobs'
+      fullPath: '/admin/jobs'
+      preLoaderRoute: typeof AdminJobsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/people': {
+      id: '/admin/people'
+      path: '/people'
+      fullPath: '/admin/people'
+      preLoaderRoute: typeof AdminPeopleRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/resources': {
+      id: '/admin/resources'
+      path: '/resources'
+      fullPath: '/admin/resources'
+      preLoaderRoute: typeof AdminResourcesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_site/courses/': {
       id: '/_site/courses/'
@@ -293,26 +487,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AppRouteChildren {
-  AppAdminRoute: typeof AppAdminRoute
-  AppDashboardRoute: typeof AppDashboardRoute
-}
-
-const AppRouteChildren: AppRouteChildren = {
-  AppAdminRoute: AppAdminRoute,
-  AppDashboardRoute: AppDashboardRoute,
-}
-
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
-
 interface SiteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
   SiteContactRoute: typeof SiteContactRoute
   SiteInternshipsRoute: typeof SiteInternshipsRoute
   SiteJobsRoute: typeof SiteJobsRoute
   SitePrivacyRoute: typeof SitePrivacyRoute
+  SiteRequestRoute: typeof SiteRequestRoute
   SiteResourcesRoute: typeof SiteResourcesRoute
   SiteTermsRoute: typeof SiteTermsRoute
+  SiteTrackRequestRoute: typeof SiteTrackRequestRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCoursesIdRoute: typeof SiteCoursesIdRoute
   SiteCoursesIndexRoute: typeof SiteCoursesIndexRoute
@@ -324,8 +508,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteInternshipsRoute: SiteInternshipsRoute,
   SiteJobsRoute: SiteJobsRoute,
   SitePrivacyRoute: SitePrivacyRoute,
+  SiteRequestRoute: SiteRequestRoute,
   SiteResourcesRoute: SiteResourcesRoute,
   SiteTermsRoute: SiteTermsRoute,
+  SiteTrackRequestRoute: SiteTrackRequestRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteCoursesIdRoute: SiteCoursesIdRoute,
   SiteCoursesIndexRoute: SiteCoursesIndexRoute,
@@ -333,9 +519,36 @@ const SiteRouteChildren: SiteRouteChildren = {
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
+interface AdminRouteChildren {
+  AdminCoursesRoute: typeof AdminCoursesRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminInternshipsRoute: typeof AdminInternshipsRoute
+  AdminJobsRoute: typeof AdminJobsRoute
+  AdminPeopleRoute: typeof AdminPeopleRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
+  AdminResourcesRoute: typeof AdminResourcesRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminCoursesRoute: AdminCoursesRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminInternshipsRoute: AdminInternshipsRoute,
+  AdminJobsRoute: AdminJobsRoute,
+  AdminPeopleRoute: AdminPeopleRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
+  AdminResourcesRoute: AdminResourcesRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
   SiteRoute: SiteRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

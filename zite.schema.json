@@ -1,3 +1,1113 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "tebKmMR6jJQ",
+      "sdkName": "jobs",
+      "name": "Jobs",
+      "primaryFieldId": "fhps1pNYug6",
+      "fields": [
+        {
+          "id": "fhps1pNYug6",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ff8CJZ5U4gf",
+          "sdkName": "company",
+          "definition": {
+            "name": "Company",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkCfUN1AaJV",
+          "sdkName": "location",
+          "definition": {
+            "name": "Location",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fd4jjP8pAxn",
+          "sdkName": "experience",
+          "definition": {
+            "name": "Experience",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "feyy9mLD8rD",
+          "sdkName": "salary",
+          "definition": {
+            "name": "Salary",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fv4khTRTLKY",
+          "sdkName": "workMode",
+          "definition": {
+            "name": "Work Mode",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "5hBf",
+                  "label": "Remote",
+                  "color": "purple"
+                },
+                {
+                  "value": "aTZp",
+                  "label": "Hybrid",
+                  "color": "orange"
+                },
+                {
+                  "value": "ij3S",
+                  "label": "On-site",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "frWpcXmz2Lh",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "byEv",
+                  "label": "IT & Software",
+                  "color": "purple"
+                },
+                {
+                  "value": "tcmn",
+                  "label": "Finance & Accounting",
+                  "color": "orange"
+                },
+                {
+                  "value": "dZVe",
+                  "label": "HR & Recruitment",
+                  "color": "blue"
+                },
+                {
+                  "value": "mmwW",
+                  "label": "Healthcare & RCM",
+                  "color": "gray"
+                },
+                {
+                  "value": "xeTV",
+                  "label": "Data Analytics",
+                  "color": "red"
+                },
+                {
+                  "value": "pLSR",
+                  "label": "Software Testing",
+                  "color": "yellow"
+                },
+                {
+                  "value": "si6u",
+                  "label": "Digital Marketing",
+                  "color": "green"
+                },
+                {
+                  "value": "kEx8",
+                  "label": "Business Operations",
+                  "color": "pink"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fkh9dTTouxt",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqFQB188tu6",
+          "sdkName": "applyUrl",
+          "definition": {
+            "name": "Apply Url",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "feJ5oUjvUoA",
+          "sdkName": "featured",
+          "definition": {
+            "name": "Featured",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4gcnE7ecTs",
+          "sdkName": "postedAt",
+          "definition": {
+            "name": "Posted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f2FbwpT8khX",
+          "sdkName": "applications",
+          "definition": {
+            "name": "Applications",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tjKWNPqpKjs",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fmeMEFThEnq"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4bH6JC4h8m",
+      "sdkName": "courses",
+      "name": "Courses",
+      "primaryFieldId": "fhcBLvEzCxe",
+      "fields": [
+        {
+          "id": "fhcBLvEzCxe",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpfUVNSyMaZ",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "uuy7",
+                  "label": "IT & Software",
+                  "color": "purple"
+                },
+                {
+                  "value": "3av5",
+                  "label": "Finance & Accounting",
+                  "color": "orange"
+                },
+                {
+                  "value": "jnKR",
+                  "label": "HR & Recruitment",
+                  "color": "blue"
+                },
+                {
+                  "value": "badH",
+                  "label": "Healthcare & RCM",
+                  "color": "gray"
+                },
+                {
+                  "value": "tDBE",
+                  "label": "Data Analytics",
+                  "color": "red"
+                },
+                {
+                  "value": "5ZBo",
+                  "label": "Software Testing",
+                  "color": "yellow"
+                },
+                {
+                  "value": "5M9W",
+                  "label": "Digital Marketing",
+                  "color": "green"
+                },
+                {
+                  "value": "fLZy",
+                  "label": "Business Operations",
+                  "color": "pink"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f4sxFhmoBnV",
+          "sdkName": "duration",
+          "definition": {
+            "name": "Duration",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnpQsGWHy2s",
+          "sdkName": "level",
+          "definition": {
+            "name": "Level",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "2J5R",
+                  "label": "Beginner",
+                  "color": "purple"
+                },
+                {
+                  "value": "gwei",
+                  "label": "Intermediate",
+                  "color": "orange"
+                },
+                {
+                  "value": "rvTj",
+                  "label": "Advanced",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "frwzT6DPPGH",
+          "sdkName": "thumbnail",
+          "definition": {
+            "name": "Thumbnail",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7Ki1W1DJBp",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ferAkaGqbPD",
+          "sdkName": "curriculum",
+          "definition": {
+            "name": "Curriculum",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1hnzcJpJJH",
+          "sdkName": "free",
+          "definition": {
+            "name": "Free",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fntrC6U5aD2",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fgBsY72Vy2c",
+          "sdkName": "courseRequests",
+          "definition": {
+            "name": "Course Requests",
+            "type": "linked_record",
+            "template": {
+              "tableId": "te6daLG8968",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fj6uvr4EZEz"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t16n7ngKhTS",
+      "sdkName": "internships",
+      "name": "Internships",
+      "primaryFieldId": "fs6oGZbp8aN",
+      "fields": [
+        {
+          "id": "fs6oGZbp8aN",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fa6vpAZzH4e",
+          "sdkName": "company",
+          "definition": {
+            "name": "Company",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fi2RXLYQ1er",
+          "sdkName": "duration",
+          "definition": {
+            "name": "Duration",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffJhhtM17dU",
+          "sdkName": "stipend",
+          "definition": {
+            "name": "Stipend",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpSkZYJZwnd",
+          "sdkName": "location",
+          "definition": {
+            "name": "Location",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8mXVadci1K",
+          "sdkName": "workMode",
+          "definition": {
+            "name": "Work Mode",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "tecS",
+                  "label": "Remote",
+                  "color": "purple"
+                },
+                {
+                  "value": "7MxK",
+                  "label": "Hybrid",
+                  "color": "orange"
+                },
+                {
+                  "value": "8qNT",
+                  "label": "On-site",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fh13jUdrVp3",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "iedE",
+                  "label": "IT & Software",
+                  "color": "purple"
+                },
+                {
+                  "value": "9YSB",
+                  "label": "Finance & Accounting",
+                  "color": "orange"
+                },
+                {
+                  "value": "4K1s",
+                  "label": "HR & Recruitment",
+                  "color": "blue"
+                },
+                {
+                  "value": "4NhD",
+                  "label": "Healthcare & RCM",
+                  "color": "gray"
+                },
+                {
+                  "value": "992n",
+                  "label": "Data Analytics",
+                  "color": "red"
+                },
+                {
+                  "value": "4oew",
+                  "label": "Software Testing",
+                  "color": "yellow"
+                },
+                {
+                  "value": "8rvZ",
+                  "label": "Digital Marketing",
+                  "color": "green"
+                },
+                {
+                  "value": "wxwP",
+                  "label": "Business Operations",
+                  "color": "pink"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fjZbMmMKnXE",
+          "sdkName": "deadline",
+          "definition": {
+            "name": "Deadline",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fddoCt2ewo9",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftGAheYTZFf",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fgntgsgGq5W",
+          "sdkName": "applications",
+          "definition": {
+            "name": "Applications",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tjKWNPqpKjs",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f2id2myRZ18"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tov51NzuyRU",
+      "sdkName": "resources",
+      "name": "Resources",
+      "primaryFieldId": "fkDHT3L4atw",
+      "fields": [
+        {
+          "id": "fkDHT3L4atw",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5uMt63vosN",
+          "sdkName": "type",
+          "definition": {
+            "name": "Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "kRFW",
+                  "label": "Resume Template",
+                  "color": "purple"
+                },
+                {
+                  "value": "d84H",
+                  "label": "Interview Prep",
+                  "color": "orange"
+                },
+                {
+                  "value": "eB1g",
+                  "label": "Technical Notes",
+                  "color": "blue"
+                },
+                {
+                  "value": "4sSv",
+                  "label": "E-book",
+                  "color": "gray"
+                },
+                {
+                  "value": "98cN",
+                  "label": "Excel",
+                  "color": "red"
+                },
+                {
+                  "value": "37hM",
+                  "label": "Programming Guide",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fomaMgetTUx",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsQfCd2QTLV",
+          "sdkName": "fileUrl",
+          "definition": {
+            "name": "File Url",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwTU3k3UtJr",
+          "sdkName": "downloads",
+          "definition": {
+            "name": "Downloads",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "fk6WwGZi8gq",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tjKWNPqpKjs",
+      "sdkName": "applications",
+      "name": "Applications",
+      "primaryFieldId": "fcEXhZK6kbP",
+      "fields": [
+        {
+          "id": "fcEXhZK6kbP",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frNsNE4LrkX",
+          "sdkName": "applicant",
+          "definition": {
+            "name": "Applicant",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fgdzfKoGneY",
+          "sdkName": "kind",
+          "definition": {
+            "name": "Kind",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "sSgk",
+                  "label": "Job",
+                  "color": "purple"
+                },
+                {
+                  "value": "4z4S",
+                  "label": "Internship",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fmeMEFThEnq",
+          "sdkName": "job",
+          "definition": {
+            "name": "Job",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tebKmMR6jJQ",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f2FbwpT8khX"
+            }
+          }
+        },
+        {
+          "id": "f2id2myRZ18",
+          "sdkName": "internship",
+          "definition": {
+            "name": "Internship",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t16n7ngKhTS",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fgntgsgGq5W"
+            }
+          }
+        },
+        {
+          "id": "fcyEa8Q6dXG",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "vd2C",
+                  "label": "Applied",
+                  "color": "purple"
+                },
+                {
+                  "value": "ejjX",
+                  "label": "Under Review",
+                  "color": "orange"
+                },
+                {
+                  "value": "bpen",
+                  "label": "Shortlisted",
+                  "color": "blue"
+                },
+                {
+                  "value": "6jF2",
+                  "label": "Rejected",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "ft9sLt5bZd7",
+          "sdkName": "note",
+          "definition": {
+            "name": "Note",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fte6Zww5PWJ",
+          "sdkName": "appliedAt",
+          "definition": {
+            "name": "Applied At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "te6daLG8968",
+      "sdkName": "courseRequests",
+      "name": "Course Requests",
+      "primaryFieldId": "f7fE8DT9h2L",
+      "fields": [
+        {
+          "id": "f7fE8DT9h2L",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foj8nhSBWWE",
+          "sdkName": "requester",
+          "definition": {
+            "name": "Requester",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fj6uvr4EZEz",
+          "sdkName": "course",
+          "definition": {
+            "name": "Course",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t4bH6JC4h8m",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fgBsY72Vy2c"
+            }
+          }
+        },
+        {
+          "id": "feRF7WnktT1",
+          "sdkName": "message",
+          "definition": {
+            "name": "Message",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frGKmMeB5Wx",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "hkMt",
+                  "label": "Pending",
+                  "color": "purple"
+                },
+                {
+                  "value": "5wPX",
+                  "label": "Approved",
+                  "color": "orange"
+                },
+                {
+                  "value": "1W4J",
+                  "label": "Rejected",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fkfZAFfpLQk",
+          "sdkName": "rejectionReason",
+          "definition": {
+            "name": "Rejection Reason",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhj1svRwosB",
+          "sdkName": "progress",
+          "definition": {
+            "name": "Progress",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f67VjtMsV66",
+          "sdkName": "requestedAt",
+          "definition": {
+            "name": "Requested At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3e8cBsY2nv",
+      "sdkName": "notifications",
+      "name": "Notifications",
+      "primaryFieldId": "ff4DyfPNn2H",
+      "fields": [
+        {
+          "id": "ff4DyfPNn2H",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fu8HZSVTEkt",
+          "sdkName": "recipient",
+          "definition": {
+            "name": "Recipient",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "ffuyV2YiQkC",
+          "sdkName": "message",
+          "definition": {
+            "name": "Message",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frpS1HqNKZd",
+          "sdkName": "tone",
+          "definition": {
+            "name": "Tone",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "tPHt",
+                  "label": "Success",
+                  "color": "purple"
+                },
+                {
+                  "value": "eqCY",
+                  "label": "Info",
+                  "color": "orange"
+                },
+                {
+                  "value": "wQpj",
+                  "label": "Warning",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "feLmrp5oiwH",
+          "sdkName": "read",
+          "definition": {
+            "name": "Read",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "freA6ruKpck",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "taNnpufhBLH",
+      "sdkName": "newsletterSubscribers",
+      "name": "Newsletter Subscribers",
+      "primaryFieldId": "fiDVNv2647N",
+      "fields": [
+        {
+          "id": "fiDVNv2647N",
+          "sdkName": "email",
+          "definition": {
+            "name": "Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbyByaUXdM1",
+          "sdkName": "subscribedAt",
+          "definition": {
+            "name": "Subscribed At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8Ct1XMdR9T",
+      "sdkName": "contactMessages",
+      "name": "Contact Messages",
+      "primaryFieldId": "fitnFdncADH",
+      "fields": [
+        {
+          "id": "fitnFdncADH",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgxQCJbLh4K",
+          "sdkName": "email",
+          "definition": {
+            "name": "Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsDq85TAV3K",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frUZNkb9ZgU",
+          "sdkName": "message",
+          "definition": {
+            "name": "Message",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcepooGj7SM",
+          "sdkName": "receivedAt",
+          "definition": {
+            "name": "Received At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tnQLfBC5ju5",
+      "sdkName": "admins",
+      "name": "Admins",
+      "primaryFieldId": "fs8dSGZ8U5b",
+      "fields": [
+        {
+          "id": "fs8dSGZ8U5b",
+          "sdkName": "email",
+          "definition": {
+            "name": "Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8dL3fotgkm",
+          "sdkName": "addedAt",
+          "definition": {
+            "name": "Added At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

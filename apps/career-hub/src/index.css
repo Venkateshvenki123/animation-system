@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 232 38% 14%;
+    --muted: 228 40% 97%;
+    --muted-foreground: 230 12% 44%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --border: 230 30% 91%;
+    --input: 230 30% 89%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --primary: 248 78% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 246 60% 96%;
+    --secondary-foreground: 248 50% 30%;
+    --accent: 214 100% 96%;
+    --accent-foreground: 220 70% 35%;
+    --destructive: 0 74% 46%;
+    --destructive-foreground: 210 40% 98%;
+    --ring: 248 78% 58%;
+    --radius: 0.75rem;
+    --sidebar-background: 232 40% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 248 78% 58%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 248 78% 58%;
+    --chart-2: 217 91% 55%;
+    --chart-3: 280 70% 58%;
+    --chart-4: 190 80% 45%;
+    --chart-5: 330 75% 60%;
+    --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --shadow-x: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 2px;
+    --shadow-spread: 0px;
+    --shadow-opacity: 0.07;
+    --shadow-color: #000000;
+    --shadow-rgb: 40 30 110;
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-sm: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-md: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-lg: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 60%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    /* Light red with dark text: this token is also used as text on the dark
+       background, and no colour reaches 4.5:1 both there and under near-white. */
+    --destructive: 0 84% 67%;
+    --destructive-foreground: 0 63% 10%;
+    --ring: 215.4 16.3% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .text-gradient { @apply bg-clip-text text-transparent; background-image: linear-gradient(110deg, hsl(217 91% 55%), hsl(248 78% 58%) 45%, hsl(280 70% 58%)); background-size: 200% auto; animation: gradient-pan 8s ease-in-out infinite alternate; }
+  .bg-brand-gradient { background-image: linear-gradient(120deg, hsl(217 91% 55%), hsl(248 78% 58%) 50%, hsl(280 70% 58%)); }
+  .glass { @apply bg-white/70 backdrop-blur-xl border-b border-white/60; box-shadow: 0 8px 30px -12px rgb(40 30 110 / 0.15); }
+  .card-lift { @apply transition-[transform,box-shadow,border-color] duration-300 ease-out; }
+  .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -18px rgb(70 50 200 / 0.28); border-color: hsl(248 78% 58% / 0.35); }
+  .btn-press { @apply transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.97]; }
+  .img-zoom { @apply transition-transform duration-500 ease-out; }
+  .group:hover .img-zoom { transform: scale(1.07); }
+  .nav-underline { position: relative; }
+  .nav-underline::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: hsl(var(--primary)); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .nav-underline:hover::after, .nav-underline[data-status='active']::after { transform: scaleX(1); }
+  .shimmer { position: relative; overflow: hidden; background: hsl(var(--muted)); }
+  .shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent); animation: shimmer 1.6s infinite; }
+  .search-glow { @apply transition-[box-shadow,border-color] duration-300; }
+  .search-glow:focus-within { border-color: hsl(var(--primary) / 0.5); box-shadow: 0 0 0 4px hsl(var(--primary) / 0.12), 0 20px 40px -20px rgb(70 50 200 / 0.35); }
+  .blob { animation: blob 18s ease-in-out infinite alternate; will-change: transform; }
+  .grid-bg { background-image: linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px); background-size: 48px 48px; }
+}
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes gradient-pan { 0% { background-position: 0% center; } 100% { background-position: 100% center; } }
+@keyframes blob { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.08); } 100% { transform: translate(-30px,25px) scale(0.95); } }

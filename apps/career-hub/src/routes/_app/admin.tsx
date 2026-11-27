@@ -29,13 +29,13 @@ function AdminGate() {
   const claim = useMutation({ mutationFn: () => claimAdmin(), onSuccess: () => { toast.success('You are now an admin'); return qc.invalidateQueries({ queryKey: ['admins'] }); }, onError: e => toast.error(e.message) });
   if (access.isAdmin) return <Admin />;
   return (
-    <div className="grid min-h-screen place-items-center bg-muted/40 p-4">
-      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md rounded-3xl border bg-white p-8 text-center shadow-xl">
+    <div className="grid min-h-screen place-items-center bg-background p-4">
+      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md rounded-3xl border bg-card p-8 text-center shadow-xl">
         <ShieldAlert className="mx-auto h-12 w-12 text-primary" />
         <h1 className="mt-4 text-xl font-bold">{access.canClaim ? 'Set up the admin account' : 'Admins only'}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{access.canClaim ? 'No admin exists yet. Claim admin access to manage course requests and applications.' : "Your account doesn't have admin access."}</p>
         <div className="mt-6 flex justify-center gap-2">
-          {access.canClaim && <Button className="rounded-full bg-brand-gradient" disabled={claim.isPending} onClick={() => claim.mutate()}>{claim.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Claim admin access</Button>}
+          {access.canClaim && <Button className="rounded-full bg-primary text-primary-foreground" disabled={claim.isPending} onClick={() => claim.mutate()}>{claim.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Claim admin access</Button>}
           <Button variant="outline" className="rounded-full" asChild><Link to="/dashboard">My dashboard</Link></Button>
         </div>
       </motion.div>
@@ -71,13 +71,13 @@ type Overview = Awaited<ReturnType<typeof getAdminOverview>>;
 function Analytics({ data }: { data: Overview }) {
   const c = data.counts;
   const cards = [
-    { label: 'Jobs', v: c.jobs, icon: Briefcase, tone: 'bg-blue-50 text-blue-600' },
-    { label: 'Courses', v: c.courses, icon: BookOpen, tone: 'bg-violet-50 text-violet-600' },
-    { label: 'Internships', v: c.internships, icon: Rocket, tone: 'bg-emerald-50 text-emerald-600' },
-    { label: 'Applications', v: c.applications, icon: BarChart3, tone: 'bg-indigo-50 text-indigo-600' },
-    { label: 'Pending requests', v: c.pending, icon: Hourglass, tone: 'bg-amber-50 text-amber-600' },
-    { label: 'Subscribers', v: c.subscribers, icon: Mail, tone: 'bg-pink-50 text-pink-600' },
-    { label: 'Resource downloads', v: c.downloads, icon: Download, tone: 'bg-cyan-50 text-cyan-600' },
+    { label: 'Jobs', v: c.jobs, icon: Briefcase, tone: 'bg-sky-400/10 text-sky-400' },
+    { label: 'Courses', v: c.courses, icon: BookOpen, tone: 'bg-sky-400/10 text-sky-400' },
+    { label: 'Internships', v: c.internships, icon: Rocket, tone: 'bg-primary/10 text-primary' },
+    { label: 'Applications', v: c.applications, icon: BarChart3, tone: 'bg-sky-400/10 text-sky-400' },
+    { label: 'Pending requests', v: c.pending, icon: Hourglass, tone: 'bg-sky-400/10 text-sky-400' },
+    { label: 'Subscribers', v: c.subscribers, icon: Mail, tone: 'bg-sky-400/10 text-sky-400' },
+    { label: 'Resource downloads', v: c.downloads, icon: Download, tone: 'bg-sky-400/10 text-sky-400' },
   ];
   return (
     <div className="space-y-6">
@@ -111,7 +111,7 @@ function Analytics({ data }: { data: Overview }) {
 
 function ChartCard({ title, children }: { title: string; children: React.ReactElement }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="rounded-2xl border bg-white p-5">
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="rounded-2xl border bg-card p-5">
       <h3 className="mb-4 font-bold">{title}</h3>
       <div className="h-72"><ResponsiveContainer width="100%" height="100%">{children}</ResponsiveContainer></div>
     </motion.div>

@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { ZiteRouterContext } from 'zitejs/start';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from '@project/components/ui/sonner';
+import { CommandPalette } from '../components/CommandPalette';
 import appCss from '../index.css?url';
 
 export const Route = createRootRouteWithContext<ZiteRouterContext>()({
@@ -13,6 +14,7 @@ export const Route = createRootRouteWithContext<ZiteRouterContext>()({
   component: () => (
     <MotionConfig reducedMotion="user">
       <Outlet />
+      <CommandPalette />
     </MotionConfig>
   ),
   shellComponent: RootDocument,
@@ -20,14 +22,14 @@ export const Route = createRootRouteWithContext<ZiteRouterContext>()({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
       <body>
         <NavigationProgress />
         {children}
-        <Toaster position="top-right" richColors />
+        <Toaster position="bottom-right" theme="dark" />
         <Scripts />
       </body>
     </html>

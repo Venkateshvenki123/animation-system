@@ -13,10 +13,10 @@ export function DashShell({ items, active, onSelect, title, user, children, foot
 }) {
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <div className="flex min-h-screen bg-muted/40">
-      <motion.aside animate={{ width: collapsed ? 76 : 256 }} transition={{ type: 'spring', stiffness: 300, damping: 32 }} className="sticky top-0 hidden h-screen shrink-0 flex-col border-r bg-white md:flex">
+    <div className="flex min-h-screen bg-background">
+      <motion.aside animate={{ width: collapsed ? 72 : 248 }} transition={{ type: 'spring', stiffness: 300, damping: 32 }} className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-[#0A0A0C] md:flex">
         <div className="flex h-16 items-center justify-between px-4">
-          <AnimatePresence initial={false}>{!collapsed && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Logo /></motion.div>}</AnimatePresence>
+          {!collapsed && <Logo />}
           <button onClick={() => setCollapsed(c => !c)} className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted" aria-label="Toggle sidebar">
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </button>
@@ -30,15 +30,15 @@ export function DashShell({ items, active, onSelect, title, user, children, foot
         </div>
       </motion.aside>
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-white/80 px-4 backdrop-blur-xl md:px-8">
-          <h1 className="text-lg font-bold">{title}</h1>
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b bg-card px-4 backdrop-blur-xl md:px-8">
+          <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
           <div className="flex items-center gap-3">
             <Link to="/" className="hidden text-sm text-muted-foreground hover:text-primary sm:block">Back to site</Link>
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-brand-gradient text-sm font-bold text-white" title={user.email}>{(user.name || user.email)[0]?.toUpperCase()}</div>
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-primary font-mono text-sm font-bold text-primary-foreground" title={user.email}>{(user.name || user.email)[0]?.toUpperCase()}</div>
           </div>
         </header>
-        <div className="flex gap-1 overflow-x-auto border-b bg-white px-3 py-2 md:hidden">
-          {items.map(it => <button key={it.key} onClick={() => onSelect(it.key)} className={cn('whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium', active === it.key ? 'bg-primary text-white' : 'text-muted-foreground')}>{it.label}</button>)}
+        <div className="flex gap-1 overflow-x-auto border-b bg-card px-3 py-2 md:hidden">
+          {items.map(it => <button key={it.key} onClick={() => onSelect(it.key)} className={cn('whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium', active === it.key ? 'bg-primary text-primary-foreground' : 'text-muted-foreground')}>{it.label}</button>)}
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={active} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="p-4 md:p-8">{children}</motion.div>
@@ -50,39 +50,37 @@ export function DashShell({ items, active, onSelect, title, user, children, foot
 
 function NavBtn({ it, active, collapsed, onClick }: { it: DashNavItem; active: boolean; collapsed: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} title={it.label} className={cn('relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors', active ? 'text-primary' : 'text-muted-foreground hover:text-foreground')}>
-      {active && <motion.span layoutId="dash-active" className="absolute inset-0 rounded-xl bg-secondary" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-      <it.icon className="relative h-4 w-4 shrink-0" />
+    <button onClick={onClick} className={cn('group relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors', active ? 'bg-white/[0.04] text-foreground' : 'text-muted-foreground hover:bg-white/[0.03] hover:text-foreground')}>
+      {active && <motion.span layoutId="dash-active" className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-primary" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+      <it.icon className={cn('relative h-4 w-4 shrink-0', active && 'text-primary')} />
       {!collapsed && <span className="relative flex-1 text-left">{it.label}</span>}
-      {!!it.badge && <span className={cn('relative grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-white', collapsed && 'absolute right-1 top-1 h-4 min-w-4')}>{it.badge}</span>}
+      {!!it.badge && <span className={cn('relative grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-bold text-primary-foreground', collapsed && 'absolute right-1 top-1 h-4 min-w-4')}>{it.badge}</span>}
+      {collapsed && <span className="pointer-events-none absolute left-full z-50 ml-3 whitespace-nowrap rounded-md border border-border bg-popover px-2 py-1 font-mono text-[11px] opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100">{it.label}</span>}
     </button>
   );
 }
 
 export function StatCard({ label, value, icon: Icon, tone, children }: { label: string; value: ReactNode; icon: LucideIcon; tone: string; children?: ReactNode }) {
   return (
-    <div className="card-lift h-full rounded-2xl border bg-white p-5">
+    <div className="card-lift h-full rounded-2xl border bg-card p-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="mono-label text-[10px]">{label}</p>
         <span className={cn('grid h-9 w-9 place-items-center rounded-xl', tone)}><Icon className="h-4 w-4" /></span>
       </div>
-      <p className="mt-3 text-3xl font-extrabold tracking-tight">{value}</p>
+      <p className="mt-3 text-3xl font-semibold">{value}</p>
       {children}
     </div>
   );
 }
 
-const statusTone: Record<string, string> = {
-  Applied: 'bg-blue-50 text-blue-700 border-blue-200', 'Under Review': 'bg-amber-50 text-amber-700 border-amber-200',
-  Shortlisted: 'bg-emerald-50 text-emerald-700 border-emerald-200', Rejected: 'bg-rose-50 text-rose-700 border-rose-200',
-  Pending: 'bg-amber-50 text-amber-700 border-amber-200', Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-};
+const LIME = 'border-primary/30 bg-primary/10 text-primary', CYAN = 'border-sky-400/30 bg-sky-400/10 text-sky-300', AMBER = 'border-amber-400/30 bg-amber-400/10 text-amber-300', RED = 'border-red-400/30 bg-red-400/10 text-red-300';
+const statusTone: Record<string, string> = { Applied: CYAN, 'Under Review': AMBER, Shortlisted: LIME, Rejected: RED, Pending: AMBER, Approved: LIME };
 
 export function StatusBadge({ status }: { status: string }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.span key={status} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ duration: 0.2 }}
-        className={cn('inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold', statusTone[status] ?? 'bg-muted')}>{status}</motion.span>
+        className={cn('inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider', statusTone[status] ?? 'bg-muted')}>{status}</motion.span>
     </AnimatePresence>
   );
 }

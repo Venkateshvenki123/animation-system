@@ -1,101 +1,79 @@
 import { Link } from '@tanstack/react-router';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Award, BookOpen, Briefcase, GraduationCap, Rocket, Sparkles, TrendingUp } from 'lucide-react';
-import { useRef } from 'react';
-import { Button } from '@project/components/ui/button';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { ArrowRight, BookOpen, Briefcase, Rocket } from 'lucide-react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { Magnetic, MaskText } from '../motion';
+import type { Course, Internship, Job } from '../../lib/types';
 
-const HEADLINE = ['Build', 'Your', 'Career.', 'Learn', 'New', 'Skills.', 'Discover', 'Opportunities.'];
-const GRADIENT_WORDS = new Set(['Skills.', 'Opportunities.']);
-const ease = [0.22, 1, 0.36, 1] as const;
-
-export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const yBack = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const yFront = useTransform(scrollYProgress, [0, 1], [0, -60]);
+export function Hero({ job, course, internship }: { job?: Job; course?: Course; internship?: Internship }) {
   return (
-    <section ref={ref} className="relative overflow-hidden pb-20 pt-32 md:pt-40">
-      <motion.div style={{ y: yBack }} className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 grid-bg [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
-        <div className="blob absolute -left-24 top-10 h-96 w-96 rounded-full bg-blue-400/25 blur-3xl" />
-        <div className="blob absolute right-0 top-0 h-[28rem] w-[28rem] rounded-full bg-violet-400/25 blur-3xl [animation-delay:-6s]" />
-        <div className="blob absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-purple-300/25 blur-3xl [animation-delay:-12s]" />
-      </motion.div>
-      <div className="container mx-auto grid items-center gap-14 px-4 lg:grid-cols-[1.15fr_1fr]">
+    <section className="relative overflow-hidden pb-20 pt-36 md:pt-44">
+      <div className="pointer-events-none absolute inset-0 -z-10 grid-lines [mask-image:radial-gradient(ellipse_60%_60%_at_60%_30%,black,transparent)]" />
+      <div className="pointer-events-none absolute -top-40 right-[10%] -z-10 h-[520px] w-[520px] rounded-full bg-primary/[0.07] blur-3xl" />
+      <div className="container mx-auto grid items-center gap-14 px-4 lg:grid-cols-[3fr_2fr]">
         <div>
-          <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-3 py-1 text-xs font-semibold text-primary shadow-sm backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5" /> Jobs · Courses · Internships · Resources
-          </motion.span>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            {HEADLINE.map((w, i) => (
-              <motion.span key={i} className={`mr-[0.25em] inline-block ${GRADIENT_WORDS.has(w) ? 'text-gradient' : ''}`}
-                initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.6, ease, delay: 0.1 + i * 0.07 }}>{w}</motion.span>
-            ))}
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mono-label flex items-center gap-2.5"><span className="pulse-dot" />[ ALL-IN-ONE CAREER ECOSYSTEM ]</motion.p>
+          <h1 className="mt-7 text-[2.6rem] font-bold leading-[0.98] tracking-[-0.03em] sm:text-6xl xl:text-7xl">
+            <MaskText delay={0.1} lines={['Build Your Career.', 'Learn New Skills.', 'Discover Opportunities.']} lineClassName={i => (i === 2 ? 'text-primary' : i === 1 ? 'text-zinc-400' : '')} />
           </h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-muted-foreground">
+          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7 }} className="mt-7 max-w-xl text-lg text-muted-foreground">
             Explore job opportunities, industry-ready courses, internships, and valuable learning resources — all in one place.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.6, ease }} className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="btn-press h-12 rounded-full bg-brand-gradient px-7 shadow-xl shadow-primary/30">
-              <Link to="/jobs">Explore Opportunities <ArrowRight className="ml-2 h-4 w-4" /></Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="btn-press h-12 rounded-full border-primary/25 bg-white/70 px-7 backdrop-blur">
-              <Link to="/courses"><BookOpen className="mr-2 h-4 w-4" /> Start Learning</Link>
-            </Button>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="mt-9 flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <Link to="/jobs" className="btn-press group flex h-12 items-center gap-2 rounded-full bg-primary px-7 font-semibold text-primary-foreground">Explore Opportunities<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            </Magnetic>
+            <Link to="/courses" className="btn-press flex h-12 items-center gap-2 rounded-full border border-white/15 px-7 font-medium transition-colors hover:border-white/40">Start Learning</Link>
           </motion.div>
         </div>
-        <motion.div style={{ y: yFront }} className="relative hidden h-[460px] md:block"><HeroVisual /></motion.div>
+        <BentoStack job={job} course={course} internship={internship} />
       </div>
     </section>
   );
 }
 
-function Float({ children, className, delay = 0, amp = 10 }: { children: React.ReactNode; className: string; delay?: number; amp?: number }) {
+function BentoStack({ job, course, internship }: { job?: Job; course?: Course; internship?: Internship }) {
   const reduce = useReducedMotion();
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 150, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 150, damping: 18 });
+  const [order, setOrder] = useState([0, 1, 2]);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setOrder(o => [o[2], o[0], o[1]]), 4200);
+    return () => clearInterval(t);
+  }, [reduce]);
+  const move = (e: MouseEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); };
+  const cards = [
+    <StackCard key="j" icon={<Briefcase className="h-4 w-4" />} label="Featured job" title={job?.title ?? 'Frontend Developer'} sub={job?.company ?? '—'} meta={job?.salary || job?.location || ''} />,
+    <StackCard key="c" icon={<BookOpen className="h-4 w-4" />} label="Course progress" title={course?.title ?? 'Data Analytics'} sub={course?.duration ?? ''} progress={64} />,
+    <StackCard key="i" icon={<Rocket className="h-4 w-4" />} label="Internship stipend" title={internship?.stipend || 'Stipend'} sub={internship ? `${internship.title} · ${internship.company}` : ''} big />,
+  ];
   return (
-    <motion.div className={`absolute ${className}`} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + delay, duration: 0.7, ease }}>
-      <motion.div animate={reduce ? undefined : { y: [0, -amp, 0] }} transition={{ duration: 5 + delay * 2, repeat: Infinity, ease: 'easeInOut' }}>{children}</motion.div>
+    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, duration: 0.8 }} onMouseMove={move} onMouseLeave={() => { mx.set(0); my.set(0); }}
+      className="relative mx-auto h-[360px] w-full max-w-sm [perspective:1000px]">
+      <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative h-full w-full">
+        <AnimatePresence initial={false}>
+          {order.map((ci, pos) => (
+            <motion.div key={ci} layout className="absolute inset-x-0" animate={{ top: pos * 70, scale: 1 - (2 - pos) * 0.06, opacity: pos === 2 ? 1 : 0.55 + pos * 0.15, zIndex: pos }}
+              transition={{ type: 'spring', stiffness: 160, damping: 22 }} style={{ transformOrigin: 'top center' }}>
+              {cards[ci]}
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </motion.div>
   );
 }
 
-function HeroVisual() {
+function StackCard({ icon, label, title, sub, meta, progress, big }: { icon: React.ReactNode; label: string; title: string; sub: string; meta?: string; progress?: number; big?: boolean }) {
   return (
-    <>
-      <Float className="left-[14%] top-[10%] w-[72%]" amp={6}>
-        <div className="rounded-3xl border border-white/70 bg-white/80 p-6 shadow-2xl shadow-primary/20 backdrop-blur-xl">
-          <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-gradient text-white"><GraduationCap /></div>
-            <div><p className="text-sm font-bold">Your career path</p><p className="text-xs text-muted-foreground">Data Analyst track</p></div>
-          </div>
-          {[['SQL Foundations', 100], ['Power BI Dashboards', 72], ['Portfolio Project', 35]].map(([l, v], i) => (
-            <div key={l} className="mt-4">
-              <div className="mb-1.5 flex justify-between text-xs"><span className="font-medium">{l}</span><span className="text-muted-foreground">{v}%</span></div>
-              <div className="h-2 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-brand-gradient" initial={{ width: 0 }} animate={{ width: `${v}%` }} transition={{ delay: 1.2 + i * 0.2, duration: 1.2, ease }} /></div>
-            </div>
-          ))}
-        </div>
-      </Float>
-      <Float className="left-0 top-[58%]" delay={0.2}>
-        <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 pr-5 shadow-xl">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><Briefcase className="h-5 w-5" /></div>
-          <div><p className="text-xs text-muted-foreground">New job match</p><p className="text-sm font-bold">Frontend Developer</p></div>
-        </div>
-      </Float>
-      <Float className="right-0 top-[66%]" delay={0.4} amp={12}>
-        <div className="flex items-center gap-3 rounded-2xl border bg-white p-3.5 pr-5 shadow-xl">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-violet-50 text-violet-600"><Award className="h-5 w-5" /></div>
-          <div><p className="text-xs text-muted-foreground">Course completed</p><p className="text-sm font-bold">Excel for Finance</p></div>
-        </div>
-      </Float>
-      <Float className="right-[4%] top-0" delay={0.3} amp={14}><Bubble icon={<TrendingUp className="h-5 w-5" />} tone="bg-blue-500" /></Float>
-      <Float className="left-[4%] top-[2%]" delay={0.5} amp={9}><Bubble icon={<Rocket className="h-5 w-5" />} tone="bg-purple-500" /></Float>
-      <Float className="bottom-0 left-[40%]" delay={0.6} amp={11}><Bubble icon={<BookOpen className="h-5 w-5" />} tone="bg-indigo-500" /></Float>
-    </>
+    <div className="rounded-2xl border border-white/10 bg-[#0E0E11]/90 p-5 shadow-2xl shadow-black/60 backdrop-blur-xl">
+      <div className="flex items-center justify-between"><span className="mono-label flex items-center gap-2 text-[10px]"><span className="text-primary">{icon}</span>{label}</span><span className="h-1.5 w-1.5 rounded-full bg-primary" /></div>
+      <p className={big ? 'mt-4 font-mono text-3xl font-semibold text-primary' : 'mt-4 truncate text-lg font-semibold'}>{title}</p>
+      <p className="mt-1 truncate text-sm text-muted-foreground">{sub}</p>
+      {meta && <p className="mt-3 font-mono text-xs text-sky-300">{meta}</p>}
+      {progress !== undefined && <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full bg-primary" initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ delay: 1, duration: 1.4 }} /></div>}
+    </div>
   );
 }
-
-const Bubble = ({ icon, tone }: { icon: React.ReactNode; tone: string }) => (
-  <div className={`grid h-12 w-12 place-items-center rounded-2xl ${tone} text-white shadow-lg ring-4 ring-white`}>{icon}</div>
-);

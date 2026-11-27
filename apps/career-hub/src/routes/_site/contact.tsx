@@ -36,27 +36,27 @@ function Contact() {
   );
   return (
     <Page>
-      <PageHero eyebrow="Contact" icon={<MessageSquare className="h-4 w-4" />} tone="from-sky-50 via-white to-blue-50" title={<>Let's <span className="text-gradient">talk</span></>} subtitle="Questions, partnerships or feedback — we read every message." />
+      <PageHero eyebrow="Contact" icon={<MessageSquare className="h-4 w-4" />} title={<>Let's <span className="text-primary">talk</span></>} subtitle="Questions, partnerships or feedback — we read every message." />
       <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[1fr_1.4fr]">
         <Reveal variant="left" className="space-y-4">
-          <div className="rounded-2xl border bg-white p-6"><Mail className="h-6 w-6 text-primary" /><p className="mt-3 font-bold">Email us</p><p className="text-sm text-muted-foreground">hello@careerhub.example</p></div>
-          <div className="rounded-2xl bg-brand-gradient p-6 text-white"><p className="font-bold">Hiring or offering a course?</p><p className="mt-1 text-sm text-white/85">Send us the details and we'll get it listed.</p></div>
+          <div className="rounded-2xl border bg-card p-6"><Mail className="h-6 w-6 text-primary" /><p className="mt-3 font-bold">Email us</p><p className="text-sm text-muted-foreground">hello@careerhub.example</p></div>
+          <div className="rounded-2xl bg-primary p-6 text-primary-foreground"><p className="font-bold">Hiring or offering a course?</p><p className="mt-1 text-sm opacity-80">Send us the details and we'll get it listed.</p></div>
         </Reveal>
         <Reveal variant="right">
           {send.isSuccess ? (
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl border bg-white p-10 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" /><p className="mt-4 text-lg font-bold">Thanks — we'll be in touch soon.</p>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl border bg-card p-10 text-center">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-primary" /><p className="mt-4 text-lg font-bold">Thanks — we'll be in touch soon.</p>
               <Button variant="outline" className="mt-6 rounded-full" onClick={() => send.reset()}>Send another</Button>
             </motion.div>
           ) : (
-            <form onSubmit={form.handleSubmit(v => send.mutate(v))} className="space-y-4 rounded-3xl border bg-white p-6 md:p-8">
+            <form onSubmit={form.handleSubmit(v => send.mutate(v))} className="space-y-4 rounded-3xl border bg-card p-6 md:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
                 {field('name', 'Name', <Input id="name" {...form.register('name')} />)}
                 {field('email', 'Email', <Input id="email" type="email" {...form.register('email')} />)}
               </div>
               {field('subject', 'Subject', <Input id="subject" {...form.register('subject')} />)}
               {field('message', 'Message', <Textarea id="message" rows={6} {...form.register('message')} />)}
-              <Button className="btn-press w-full rounded-full bg-brand-gradient" disabled={send.isPending}>{send.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Send message</Button>
+              <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" disabled={send.isPending}>{send.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Send message</Button>
             </form>
           )}
         </Reveal>

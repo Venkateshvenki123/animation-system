@@ -12,6 +12,7 @@ import { Page, Shimmer } from '../../components/motion';
 import { EmptyState, FilterChips, PageHero, SearchBox } from '../../components/PageBits';
 import { trackDownload } from '../../lib/content.functions';
 import { resourcesQuery } from '../../lib/queries';
+import { FILE_TAG, formatNum } from '../../lib/format';
 import type { Resource } from '../../lib/types';
 
 const TYPES = ['Resume Template', 'Interview Prep', 'Technical Notes', 'E-book', 'Excel', 'Programming Guide'];
@@ -35,7 +36,7 @@ function ResourcesPage() {
   const setOpen = (id?: string) => navigate({ search: s => ({ ...s, open: id }), replace: true, resetScroll: false });
   return (
     <Page>
-      <PageHero eyebrow="Resources" icon={<Library className="h-4 w-4" />} tone="from-amber-50 via-white to-rose-50" title={<>Free <span className="text-gradient">learning resources</span></>} subtitle="Templates, notes, e-books and guides to sharpen your skills and ace interviews.">
+      <PageHero eyebrow="Resources" icon={<Library className="h-4 w-4" />} title={<>Free <span className="text-primary">learning resources</span></>} subtitle="Templates, notes, e-books and guides to sharpen your skills and ace interviews.">
         <SearchBox value={q} onChange={setQ} placeholder="Search resources" />
       </PageHero>
       <div className="container mx-auto px-4">
@@ -69,13 +70,13 @@ function PreviewModal({ res, onClose }: { res: Resource | null; onClose: () => v
   });
   return (
     <Dialog open={!!res} onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-2xl sm:max-w-lg">
+      <DialogContent className="rounded-2xl border-border bg-[#0E0E11]/95 backdrop-blur-xl sm:max-w-lg">
         {res && <>
-          <div className="grid h-40 place-items-center rounded-xl bg-gradient-to-br from-secondary to-accent"><FileText className="h-16 w-16 text-primary/60" /></div>
-          <DialogHeader><DialogTitle>{res.title}</DialogTitle><DialogDescription>{res.type} · {res.downloads.toLocaleString('en-IN')} downloads</DialogDescription></DialogHeader>
+          <div className="grid h-40 place-items-center rounded-xl border border-border bg-background grid-lines"><div className="text-center"><FileText className="mx-auto h-14 w-14 text-zinc-400" strokeWidth={1.25} /><p className="mt-2 font-mono text-xs text-sky-300">.{(FILE_TAG[res.type] ?? 'PDF').toLowerCase()}</p></div></div>
+          <DialogHeader><DialogTitle>{res.title}</DialogTitle><DialogDescription>{res.type} · {formatNum(res.downloads)} downloads</DialogDescription></DialogHeader>
           <p className="text-sm text-muted-foreground">{res.description}</p>
           {res.hasFile ? (
-            <Button className="btn-press rounded-full bg-brand-gradient" disabled={dl.isPending} onClick={() => dl.mutate()}>{dl.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}Download</Button>
+            <Button className="btn-press rounded-full bg-primary text-primary-foreground" disabled={dl.isPending} onClick={() => dl.mutate()}>{dl.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}Download</Button>
           ) : <p className="rounded-xl bg-muted p-3 text-center text-sm text-muted-foreground">The file for this resource hasn't been uploaded yet.</p>}
         </>}
       </DialogContent>

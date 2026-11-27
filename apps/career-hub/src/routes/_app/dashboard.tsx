@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { Slider } from '@project/components/ui/slider';
+import { fmtDate } from '../../lib/format';
 import { cn } from '@project/components/lib/utils';
 import { DashShell, StatCard, StatusBadge } from '../../components/DashShell';
 import { CountUp, Shimmer } from '../../components/motion';
@@ -26,7 +27,7 @@ export const Route = createFileRoute('/_app/dashboard')({
 });
 
 type Data = Awaited<ReturnType<typeof getMyDashboard>>;
-const fmt = (d: string) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const fmt = (d: string) => (d ? fmtDate(d, true) : '');
 
 function Dashboard() {
   const { data } = useSuspenseQuery(dashboardQuery);
@@ -62,10 +63,10 @@ function Overview({ data }: { data: Data }) {
     <div className="space-y-6">
       <motion.div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.08 } } }}>
         {[
-          { label: 'Applications', v: data.applications.length, icon: Briefcase, tone: 'bg-blue-50 text-blue-600' },
-          { label: 'Shortlisted', v: shortlisted, icon: TrendingUp, tone: 'bg-emerald-50 text-emerald-600' },
-          { label: 'Enrolled courses', v: approved.length, icon: BookOpen, tone: 'bg-violet-50 text-violet-600' },
-          { label: 'Avg. progress', v: avg, icon: TrendingUp, tone: 'bg-amber-50 text-amber-600', suffix: '%' },
+          { label: 'Applications', v: data.applications.length, icon: Briefcase, tone: 'bg-sky-400/10 text-sky-400' },
+          { label: 'Shortlisted', v: shortlisted, icon: TrendingUp, tone: 'bg-primary/10 text-primary' },
+          { label: 'Enrolled courses', v: approved.length, icon: BookOpen, tone: 'bg-sky-400/10 text-sky-400' },
+          { label: 'Avg. progress', v: avg, icon: TrendingUp, tone: 'bg-sky-400/10 text-sky-400', suffix: '%' },
         ].map(s => (
           <motion.div key={s.label} variants={{ h: { opacity: 0, y: 16 }, s: { opacity: 1, y: 0 } }}>
             <StatCard label={s.label} value={<CountUp value={s.v} suffix={s.suffix} />} icon={s.icon} tone={s.tone} />
@@ -80,7 +81,7 @@ function Overview({ data }: { data: Data }) {
   );
 }
 
-const Panel = ({ title, children }: { title: string; children: React.ReactNode }) => <div className="rounded-2xl border bg-white p-5"><h3 className="mb-3 font-bold">{title}</h3><div className="divide-y">{children}</div></div>;
+const Panel = ({ title, children }: { title: string; children: React.ReactNode }) => <div className="rounded-2xl border bg-card p-5"><h3 className="mb-3 font-bold">{title}</h3><div className="divide-y">{children}</div></div>;
 const Row = ({ title, sub, right }: { title: string; sub: string; right: React.ReactNode }) => <div className="flex items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{title}</p><p className="text-xs text-muted-foreground">{sub}</p></div>{right}</div>;
 const Empty = ({ text, to, cta }: { text: string; to: '/jobs' | '/courses'; cta: string }) => <div className="py-6 text-center text-sm text-muted-foreground">{text} <Link to={to} className="font-semibold text-primary">{cta}</Link></div>;
 
@@ -88,7 +89,7 @@ function ProgressRow({ title, value }: { title: string; value: number }) {
   return (
     <div className="py-3">
       <div className="mb-1.5 flex justify-between text-sm"><span className="truncate font-semibold">{title}</span><span className="text-muted-foreground">{value}%</span></div>
-      <div className="h-2 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-brand-gradient" initial={{ width: 0 }} animate={{ width: `${value}%` }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} /></div>
+      <div className="h-2 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-primary text-primary-foreground" initial={{ width: 0 }} animate={{ width: `${value}%` }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} /></div>
     </div>
   );
 }
@@ -96,7 +97,7 @@ function ProgressRow({ title, value }: { title: string; value: number }) {
 function Applications({ data }: { data: Data }) {
   if (!data.applications.length) return <EmptyState title="No applications yet" text="Apply to jobs and internships to track them here." action={<Button asChild className="rounded-full"><Link to="/jobs">Browse jobs</Link></Button>} />;
   return (
-    <div className="overflow-hidden rounded-2xl border bg-white">
+    <div className="overflow-hidden rounded-2xl border bg-card">
       {data.applications.map((a, i) => (
         <motion.div key={a.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }} className="flex items-center justify-between gap-3 border-b px-5 py-4 transition-colors last:border-0 hover:bg-muted/50">
           <div className="min-w-0"><p className="truncate font-semibold">{a.title}</p><p className="text-xs text-muted-foreground">{a.kind} · Applied {fmt(a.appliedAt)}</p></div>
@@ -118,11 +119,11 @@ function Courses({ data }: { data: Data }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {data.courses.map((c, i) => (
-        <motion.div key={c.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="rounded-2xl border bg-white p-5">
+        <motion.div key={c.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className="rounded-2xl border bg-card p-5">
           <div className="flex items-start justify-between gap-2"><Link to="/courses/$id" params={{ id: c.courseId }} className="font-bold hover:text-primary">{c.title}</Link><StatusBadge status={c.status} /></div>
           {c.status === 'Approved' && <><ProgressRow title="Progress" value={c.progress} /><Slider defaultValue={[c.progress]} max={100} step={5} onValueCommit={([v]) => save.mutate({ id: c.id, progress: v })} /></>}
           {c.status === 'Pending' && <p className="mt-3 text-sm text-muted-foreground">Awaiting admin approval.</p>}
-          {c.status === 'Rejected' && <p className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">Reason: {c.reason}</p>}
+          {c.status === 'Rejected' && <p className="mt-3 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">Reason: {c.reason}</p>}
         </motion.div>
       ))}
     </div>
@@ -140,8 +141,8 @@ function Notifications({ data }: { data: Data }) {
       <AnimatePresence>
         {data.notifications.map((n, i) => (
           <motion.div key={n.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05, type: 'spring', stiffness: 260, damping: 26 }}
-            className={cn('flex gap-3 rounded-2xl border bg-white p-4', !n.read && 'border-primary/30 bg-secondary/40')}>
-            <span className={cn('mt-1 h-2.5 w-2.5 shrink-0 rounded-full', n.tone === 'Success' ? 'bg-emerald-500' : n.tone === 'Warning' ? 'bg-amber-500' : 'bg-blue-500')} />
+            className={cn('flex gap-3 rounded-2xl border bg-card p-4', !n.read && 'border-primary/30 bg-primary/[0.03]')}>
+            <span className={cn('mt-1 h-2.5 w-2.5 shrink-0 rounded-full', n.tone === 'Success' ? 'bg-primary' : n.tone === 'Warning' ? 'bg-amber-500' : 'bg-sky-400')} />
             <div className="min-w-0 flex-1"><p className="font-semibold">{n.title}</p><p className="text-sm text-muted-foreground">{n.message}</p><p className="mt-1 text-xs text-muted-foreground">{fmt(n.createdAt)}</p></div>
           </motion.div>
         ))}

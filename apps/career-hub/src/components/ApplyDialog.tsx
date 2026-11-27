@@ -31,7 +31,7 @@ export function ApplyDialog({ target, onClose }: { target: { kind: 'Job' | 'Inte
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center">
-              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-primary/10 text-primary">
                 <CheckCircle2 className="h-9 w-9" />
               </motion.div>
               <h3 className="mt-4 text-lg font-bold">You're in the running!</h3>
@@ -47,7 +47,7 @@ export function ApplyDialog({ target, onClose }: { target: { kind: 'Job' | 'Inte
               {user ? (
                 <div className="mt-4 space-y-4">
                   <Textarea placeholder="A short note to the employer (optional)" value={note} onChange={e => setNote(e.target.value)} rows={4} />
-                  <Button className="btn-press w-full rounded-full bg-brand-gradient" disabled={apply.isPending} onClick={() => apply.mutate()}>
+                  <Button className="btn-press w-full rounded-full bg-primary text-primary-foreground" disabled={apply.isPending} onClick={() => apply.mutate()}>
                     {apply.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Submit application
                   </Button>
                 </div>

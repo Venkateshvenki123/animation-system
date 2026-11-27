@@ -11,18 +11,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Textarea } from '@project/components/ui/textarea';
 import { cn } from '@project/components/lib/utils';
 import { decideCourseRequest, setApplicationStatus } from '../../lib/admin.functions';
+import { fmtDate } from '../../lib/format';
 import { StatusBadge } from '../DashShell';
 import { EmptyState } from '../PageBits';
 
 type Req = { id: string; title: string; status: string; message: string; reason: string; requestedAt: string; name: string; email: string };
 type App = { id: string; title: string; kind: string; status: string; appliedAt: string; name: string; email: string };
-const fmt = (d: string) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
+const fmt = (d: string) => (d ? fmtDate(d) : '');
 
 function Toolbar({ q, setQ, filter, setFilter, options }: { q: string; setQ: (v: string) => void; filter: string; setFilter: (v: string) => void; options: string[] }) {
   return (
     <div className="mb-4 flex flex-wrap gap-2">
-      <div className="search-glow flex h-10 flex-1 items-center gap-2 rounded-xl border bg-white px-3"><Search className="h-4 w-4 text-muted-foreground" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search…" className="flex-1 bg-transparent text-sm outline-none" /></div>
-      <Select value={filter} onValueChange={setFilter}><SelectTrigger className="w-44 bg-white"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All statuses</SelectItem>{options.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent></Select>
+      <div className="search-glow flex h-10 flex-1 items-center gap-2 rounded-xl border bg-card px-3"><Search className="h-4 w-4 text-muted-foreground" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search…" className="flex-1 bg-transparent text-sm outline-none" /></div>
+      <Select value={filter} onValueChange={setFilter}><SelectTrigger className="w-44 bg-card"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All statuses</SelectItem>{options.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent></Select>
     </div>
   );
 }
@@ -54,8 +55,8 @@ export function AdminRequests({ rows }: { rows: Req[] }) {
           <AnimatePresence initial={false}>
             {list.map(r => (
               <motion.div key={r.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 30 }}
-                className={cn('relative flex flex-col gap-3 overflow-hidden rounded-2xl border bg-white p-4 transition-colors hover:border-primary/30 md:flex-row md:items-center', justApproved === r.id && 'border-emerald-300')}>
-                <AnimatePresence>{justApproved === r.id && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute inset-0 bg-emerald-50/80"><motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }} className="absolute right-6 top-1/2 -translate-y-1/2 text-emerald-600"><CheckCircle2 className="h-8 w-8" /></motion.div></motion.div>}</AnimatePresence>
+                className={cn('relative flex flex-col gap-3 overflow-hidden rounded-2xl border bg-card p-4 transition-colors hover:border-primary/30 md:flex-row md:items-center', justApproved === r.id && 'border-emerald-300')}>
+                <AnimatePresence>{justApproved === r.id && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute inset-0 bg-primary/10 backdrop-blur-[1px]"><motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }} className="absolute right-6 top-1/2 -translate-y-1/2 text-primary"><CheckCircle2 className="h-8 w-8" /></motion.div></motion.div>}</AnimatePresence>
                 <div className="relative min-w-0 flex-1">
                   <div className="flex items-center gap-2"><p className="truncate font-semibold">{r.title}</p><StatusBadge status={r.status} /></div>
                   <p className="text-xs text-muted-foreground">{r.name} · {r.email} · {fmt(r.requestedAt)}</p>
@@ -65,7 +66,7 @@ export function AdminRequests({ rows }: { rows: Req[] }) {
                 {r.status === 'Pending' && (
                   <div className="relative flex gap-2">
                     <Button size="sm" variant="outline" className="btn-press rounded-full text-rose-600" onClick={() => setRejecting(r)}><X className="mr-1 h-4 w-4" />Reject</Button>
-                    <Button size="sm" className="btn-press rounded-full bg-emerald-600 hover:bg-emerald-700" disabled={pendingFor(r.id)} onClick={() => decide.mutate({ id: r.id, decision: 'Approved' })}>
+                    <Button size="sm" className="btn-press rounded-full bg-primary text-primary-foreground" disabled={pendingFor(r.id)} onClick={() => decide.mutate({ id: r.id, decision: 'Approved' })}>
                       {pendingFor(r.id) ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : <Check className="mr-1 h-4 w-4" />}Approve
                     </Button>
                   </div>
@@ -112,14 +113,14 @@ export function AdminApplications({ rows }: { rows: App[] }) {
   return (
     <div>
       <Toolbar q={q} setQ={v => { setQ(v); setPage(0); }} filter={filter} setFilter={v => { setFilter(v); setPage(0); }} options={[...APP_STATUSES]} />
-      <div className="overflow-x-auto rounded-2xl border bg-white">
+      <div className="overflow-x-auto rounded-2xl border bg-card">
         <Table>
           <TableHeader><TableRow><TableHead>Applicant</TableHead><TableHead>Opening</TableHead><TableHead>Type</TableHead><TableHead className="cursor-pointer select-none" onClick={() => setSortDesc(s => !s)}>Applied {sortDesc ? '↓' : '↑'}</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
           <TableBody>
             {shown.map((r, i) => {
               const status = set.isPending && set.variables?.id === r.id ? set.variables.status : r.status;
               return (
-                <motion.tr key={r.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.02 }} className="border-b transition-colors hover:bg-secondary/40">
+                <motion.tr key={r.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.02 }} className="border-b transition-colors hover:bg-[#16161B] hover:shadow-[inset_3px_0_0_hsl(var(--primary))]">
                   <TableCell><p className="font-medium">{r.name}</p><p className="text-xs text-muted-foreground">{r.email}</p></TableCell>
                   <TableCell className="max-w-[240px] truncate">{r.title}</TableCell>
                   <TableCell>{r.kind}</TableCell>

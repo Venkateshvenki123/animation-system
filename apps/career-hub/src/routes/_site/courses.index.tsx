@@ -29,14 +29,14 @@ function CoursesPage() {
     (!q || `${c.title} ${c.category}`.toLowerCase().includes(q.toLowerCase())) && (!cat || c.category === cat) && (level === 'all' || c.level === level)), [courses, q, cat, level]);
   return (
     <Page>
-      <PageHero eyebrow="Courses" icon={<GraduationCap className="h-4 w-4" />} tone="from-violet-50 via-white to-fuchsia-50" title={<>Industry-ready <span className="text-gradient">courses</span></>} subtitle="Practical, project-based learning — request enrollment and track your progress.">
+      <PageHero eyebrow="Courses" icon={<GraduationCap className="h-4 w-4" />} title={<>Industry-ready <span className="text-primary">courses</span></>} subtitle="Practical, project-based learning — request enrollment and track your progress.">
         <SearchBox value={q} onChange={setQ} placeholder="Search courses" />
       </PageHero>
       <div className="container mx-auto px-4">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <FilterChips options={CATEGORIES.map(c => c.name)} value={cat} onChange={setCat} layoutId="course-cat" />
           <Select value={level} onValueChange={setLevel}>
-            <SelectTrigger className="w-44 rounded-full bg-white"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-44 rounded-full bg-card"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="all">All levels</SelectItem>{['Beginner', 'Intermediate', 'Advanced'].map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent>
           </Select>
         </div>

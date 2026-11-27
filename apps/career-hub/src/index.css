@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -39,7 +39,7 @@
     --chart-3: 280 70% 58%;
     --chart-4: 190 80% 45%;
     --chart-5: 330 75% 60%;
-    --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+    --font-sans: 'Space Grotesk', 'Helvetica Neue', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     --shadow-x: 0px;
     --shadow-y: 1px;
@@ -59,35 +59,41 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 60%;
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 215 20.2% 65.1%;
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
-    /* Light red with dark text: this token is also used as text on the dark
-       background, and no colour reaches 4.5:1 both there and under near-white. */
-    --destructive: 0 84% 67%;
-    --destructive-foreground: 0 63% 10%;
-    --ring: 215.4 16.3% 60%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --card: 240 11% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 100%;
+    --muted: 240 10% 10%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 10% 12%;
+    --accent-foreground: 0 0% 100%;
+    --secondary: 240 10% 10%;
+    --secondary-foreground: 240 6% 90%;
+    --primary: 76 100% 50%;
+    --primary-foreground: 0 0% 2%;
+    --border: 240 8% 15%;
+    --input: 240 8% 17%;
+    --ring: 76 100% 50%;
+    --destructive: 0 84% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --chart-1: 76 100% 50%;
+    --chart-2: 199 92% 60%;
+    --chart-3: 240 6% 90%;
+    --chart-4: 280 80% 70%;
+    --chart-5: 30 95% 60%;
+    --sidebar-background: 240 11% 5%;
+    --sidebar-foreground: 240 6% 90%;
+    --sidebar-primary: 76 100% 50%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 240 10% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 8% 15%;
+    --sidebar-ring: 76 100% 50%;
+    --shadow-rgb: 0 0 0;
+    --shadow-opacity: 0.4;
+    color-scheme: dark;
   }
 }
 
@@ -109,25 +115,36 @@
 }
 
 @layer components {
-  .text-gradient { @apply bg-clip-text text-transparent; background-image: linear-gradient(110deg, hsl(217 91% 55%), hsl(248 78% 58%) 45%, hsl(280 70% 58%)); background-size: 200% auto; animation: gradient-pan 8s ease-in-out infinite alternate; }
-  .bg-brand-gradient { background-image: linear-gradient(120deg, hsl(217 91% 55%), hsl(248 78% 58%) 50%, hsl(280 70% 58%)); }
-  .glass { @apply bg-white/70 backdrop-blur-xl border-b border-white/60; box-shadow: 0 8px 30px -12px rgb(40 30 110 / 0.15); }
-  .card-lift { @apply transition-[transform,box-shadow,border-color] duration-300 ease-out; }
-  .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -18px rgb(70 50 200 / 0.28); border-color: hsl(248 78% 58% / 0.35); }
-  .btn-press { @apply transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.97]; }
-  .img-zoom { @apply transition-transform duration-500 ease-out; }
+  .text-lime { color: hsl(var(--primary)); }
+  .mono-label { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground; }
+  .surface { @apply rounded-2xl border border-border bg-card; }
+  .surface-2 { background: hsl(240 10% 9.5%); }
+  .glass-pill { @apply border border-white/10 bg-[#0E0E11]/80 backdrop-blur-xl; }
+  .card-lift { @apply transition-[transform,border-color,background-color] duration-300 ease-out; }
+  .card-lift:hover { transform: translateY(-3px); border-color: hsl(var(--primary) / 0.35); }
+  .btn-press { @apply transition-transform duration-200 ease-out active:scale-[0.97]; }
+  .img-zoom { @apply transition-transform duration-700 ease-out; }
   .group:hover .img-zoom { transform: scale(1.07); }
-  .nav-underline { position: relative; }
-  .nav-underline::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: hsl(var(--primary)); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
-  .nav-underline:hover::after, .nav-underline[data-status='active']::after { transform: scaleX(1); }
-  .shimmer { position: relative; overflow: hidden; background: hsl(var(--muted)); }
-  .shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent); animation: shimmer 1.6s infinite; }
+  .shimmer { position: relative; overflow: hidden; background: #141418; }
+  .shimmer::after { content: ''; position: absolute; inset: -50%; background: linear-gradient(115deg, transparent 40%, #1F1F26 50%, transparent 60%); animation: shimmer 1.8s infinite; }
   .search-glow { @apply transition-[box-shadow,border-color] duration-300; }
-  .search-glow:focus-within { border-color: hsl(var(--primary) / 0.5); box-shadow: 0 0 0 4px hsl(var(--primary) / 0.12), 0 20px 40px -20px rgb(70 50 200 / 0.35); }
-  .blob { animation: blob 18s ease-in-out infinite alternate; will-change: transform; }
-  .grid-bg { background-image: linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px); background-size: 48px 48px; }
+  .search-glow:focus-within { border-color: hsl(var(--primary) / 0.6); box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12); }
+  .grid-lines { background-image: linear-gradient(hsl(0 0% 100% / 0.05) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100% / 0.05) 1px, transparent 1px); background-size: 64px 64px; }
+  /* Moving hairline highlight around a bento tile's border on hover */
+  .illuminate { position: relative; isolation: isolate; }
+  .illuminate::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1; opacity: 0; transition: opacity .3s;
+    background: conic-gradient(from var(--a), transparent 0 70%, hsl(var(--primary)) 85%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin-border 3s linear infinite; }
+  .illuminate:hover::before { opacity: 1; }
+  .marquee { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+  .marquee-reverse { animation-direction: reverse; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  .pulse-dot { @apply relative inline-flex h-2 w-2 rounded-full bg-primary; }
+  .pulse-dot::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: hsl(var(--primary)); animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
 }
 
-@keyframes shimmer { 100% { transform: translateX(100%); } }
-@keyframes gradient-pan { 0% { background-position: 0% center; } 100% { background-position: 100% center; } }
-@keyframes blob { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.08); } 100% { transform: translate(-30px,25px) scale(0.95); } }
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes spin-border { to { --a: 360deg; } }
+@keyframes shimmer { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }

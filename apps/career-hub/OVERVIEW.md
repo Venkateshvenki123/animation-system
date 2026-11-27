@@ -4,4 +4,4 @@ A public career and learning platform for students, freshers and career-switcher
 
 Admins (the first person to claim admin access, then anyone added to the Admins table) review course enrollment requests — approving or rejecting with a reason — and update application statuses. Users are notified in their dashboard either way.
 
-The look is a premium SaaS/EdTech feel: white base, blue–violet gradient accents, and a consistent motion system that respects reduced-motion settings. Listings currently hold demo data; testimonials are labeled samples.
+The look is "Carbon Noir Bento": a carbon-black canvas, acid-lime accents with silver/cyan for data, editorial type with monospace metadata, asymmetric bento grids, a ⌘K quick launcher, and kinetic motion (masked reveals, marquees, scroll-driven tracks) that respects reduced-motion settings. Listings currently hold demo data; testimonials are labeled samples.

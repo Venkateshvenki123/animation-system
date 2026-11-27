@@ -1,5 +1,5 @@
-import { animate, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, type Variants } from 'framer-motion';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '@project/components/lib/utils';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -78,16 +78,56 @@ export function CountUp({ value, className, suffix = '' }: { value: number; clas
     const controls = animate(0, value, { duration: 1.6, ease, onUpdate: v => setDisplay(Math.round(v)) });
     return () => controls.stop();
   }, [inView, value, reduce]);
-  return <span ref={ref} className={className}>{display.toLocaleString('en-IN')}{suffix}</span>;
+  return <span ref={ref} className={cn('font-mono tabular-nums', className)}>{formatNum(display)}{suffix}</span>;
 }
 
-export function SectionHeading({ eyebrow, title, subtitle, center }: { eyebrow: string; title: ReactNode; subtitle?: string; center?: boolean }) {
+/** Locale-free grouping so server and browser render identical text. */
+export const formatNum = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/** Editorial headline: each line slides up out of an overflow mask. */
+export function MaskText({ lines, className, delay = 0, lineClassName }: { lines: ReactNode[]; className?: string; delay?: number; lineClassName?: (i: number) => string }) {
   return (
-    <Reveal className={cn('mb-10 max-w-2xl', center && 'mx-auto text-center')}>
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{eyebrow}</p>
-      <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-3 text-muted-foreground">{subtitle}</p>}
-    </Reveal>
+    <span className={className}>
+      {lines.map((l, i) => (
+        <span key={i} className="block overflow-hidden pb-[0.08em]">
+          <motion.span className={cn('block', lineClassName?.(i))} initial={{ y: '105%' }} whileInView={{ y: '0%' }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: delay + i * 0.12 }}>{l}</motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Pulls gently toward the cursor and springs back. */
+export function Magnetic({ children, className, strength = 0.3 }: { children: ReactNode; className?: string; strength?: number }) {
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 220, damping: 15 }), sy = useSpring(y, { stiffness: 220, damping: 15 });
+  const reduce = useReducedMotion();
+  const move = (e: MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - r.left - r.width / 2) * strength); y.set((e.clientY - r.top - r.height / 2) * strength);
+  };
+  return <motion.div className={cn('inline-block', className)} style={{ x: sx, y: sy }} onMouseMove={move} onMouseLeave={() => { x.set(0); y.set(0); }}>{children}</motion.div>;
+}
+
+export function Marquee({ children, reverse, duration = 40, className }: { children: ReactNode; reverse?: boolean; duration?: number; className?: string }) {
+  return (
+    <div className={cn('marquee-wrap overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]', className)}>
+      <div className={cn('marquee gap-3', reverse && 'marquee-reverse')} style={{ ['--dur' as string]: `${duration}s` }}>
+        <div className="flex shrink-0 gap-3">{children}</div>
+        <div className="flex shrink-0 gap-3" aria-hidden>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function SectionHeading({ eyebrow, title, subtitle, center, index }: { eyebrow: string; title: ReactNode; subtitle?: string; center?: boolean; index?: string }) {
+  return (
+    <div className={cn('mb-10 max-w-2xl', center && 'mx-auto text-center')}>
+      <Reveal><p className="mono-label mb-4 flex items-center gap-2" style={center ? { justifyContent: 'center' } : undefined}>{index && <span className="text-lime">{index}</span>}[ {eyebrow} ]</p></Reveal>
+      <h2 className="text-3xl font-bold tracking-tight md:text-5xl"><MaskText lines={[title]} /></h2>
+      {subtitle && <Reveal delay={0.15}><p className="mt-4 text-muted-foreground">{subtitle}</p></Reveal>}
+    </div>
   );
 }
 
